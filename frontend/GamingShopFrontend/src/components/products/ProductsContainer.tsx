@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import useProducts from "../../hooks/useProducts";
-import { ProductType } from "../../types/Product";
+
 import Heading from "../Headings/Heading";
 import ProductCard from "./ProductCard";
 import ProductsList from "./ProductsList";
@@ -14,7 +14,9 @@ import {
   setPriceFilter,
   setProducts,
 } from "../../redux/slices/FilterProductsSlice";
-import { RootState } from "../../redux/store";
+
+import type { ProductType } from "../../types/Product";
+import type { RootState } from "../../redux/store";
 
 const ProductsContainer = () => {
   const { isLoading, error, products } = useProducts();

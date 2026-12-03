@@ -9,6 +9,7 @@ using FluentValidation;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using FootballShopBackend.Application.Contracts.Infrastracture;
 
 namespace FootballShopBackend.Application
 {
@@ -24,7 +25,7 @@ namespace FootballShopBackend.Application
             });
 
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
-            
+           
 
             return services;
         }

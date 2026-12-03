@@ -2,7 +2,6 @@
 using FootballShopBackend.Application.Contracts.Persistance;
 using FootballShopBackend.Domain.Entities;
 using FootballShopBackend.Persistance.Repositories;
-using Microsoft.AspNet.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Identity;

@@ -1,9 +1,9 @@
 ﻿using FootballShopBackend.Application.DTOs;
-using FootballShopBackend.Application.Features.Review.Queries.GetReviewsList;
 using FootballShopBackend.Application.Features.Reviews.Commands.CreateReview;
 using FootballShopBackend.Application.Features.Reviews.Commands.DeleteProduct;
 using FootballShopBackend.Application.Features.Reviews.Commands.UpdateReview;
 using FootballShopBackend.Application.Features.Reviews.Queries.GetReviewDetail;
+using FootballShopBackend.Application.Features.Reviews.Queries.GetReviewsList;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

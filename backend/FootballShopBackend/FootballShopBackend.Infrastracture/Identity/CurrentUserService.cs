@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using FootballShopBackend.Application.Contracts.Infrastracture;
+using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 
 namespace FootballShopBackend.Infrastracture.Identity
 {
-    public class CurrentUserService
+    public class CurrentUserService : ICurrentUserService
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
 

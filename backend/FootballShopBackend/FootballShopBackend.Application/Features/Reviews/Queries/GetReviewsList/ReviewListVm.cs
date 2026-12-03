@@ -1,4 +1,4 @@
-﻿namespace FootballShopBackend.Application.Features.Review.Queries.GetReviewsList
+﻿namespace FootballShopBackend.Application.Features.Reviews.Queries.GetReviewsList
 {
     public class ReviewListVm
     {

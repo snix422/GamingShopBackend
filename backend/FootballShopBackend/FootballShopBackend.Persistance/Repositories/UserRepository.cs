@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using FootballShopBackend.Application.Contracts.Persistance;
 using FootballShopBackend.Domain.Entities;
-using Microsoft.AspNet.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -27,7 +27,7 @@ namespace FootballShopBackend.Persistance.Repositories
 
             foreach (var appUser in appUsers)
             {
-                var roles = await _userManager.GetRolesAsync(appUser.Id);
+                var roles = await _userManager.GetRolesAsync(appUser);
                 var role = roles.FirstOrDefault() ?? "User";
                 users.Add(new User
                 {
@@ -47,7 +47,7 @@ namespace FootballShopBackend.Persistance.Repositories
 
             if (appUser == null) return null;
 
-            var roles = await _userManager.GetRolesAsync(appUser.Id);
+            var roles = await _userManager.GetRolesAsync(appUser);
 
             var role = roles.FirstOrDefault() ?? "User";
 

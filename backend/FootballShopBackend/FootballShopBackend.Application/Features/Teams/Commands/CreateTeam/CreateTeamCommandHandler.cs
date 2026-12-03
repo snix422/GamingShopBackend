@@ -19,14 +19,7 @@ namespace FootballShopBackend.Application.Features.Teams.Commands.CreateTeam
 
         public async Task<Guid> Handle(CreateTeamCommand request, CancellationToken cancellationToken)
         {
-            var validator = new CreateTeamCommandValidator();
-            
-            var validationResult = validator.Validate(request);
-
-            if(validationResult.Errors.Count > 0)
-            {
-                throw new Exceptions.ValidationException(validationResult);
-            }
+           
 
             var team = _mapper.Map<Team>(request);
 

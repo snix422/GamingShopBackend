@@ -75,6 +75,7 @@ namespace FootballShopBackend.Api.Controllers
             return Ok(new {message = "Zalogowano pomyślnie"});
         }
 
+        [HttpPost("logout")]
         public IActionResult Logout()
         {
             Response.Cookies.Delete("AuthToken", new CookieOptions

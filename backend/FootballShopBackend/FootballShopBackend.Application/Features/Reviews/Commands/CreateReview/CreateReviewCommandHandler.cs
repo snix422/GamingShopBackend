@@ -4,6 +4,7 @@ using FootballShopBackend.Domain.Entities;
 using MediatR;
 using System.ComponentModel.DataAnnotations;
 
+
 namespace FootballShopBackend.Application.Features.Reviews.Commands.CreateReview
 {
     public class CreateReviewCommandHandler : IRequestHandler<CreateReviewCommand, Guid>

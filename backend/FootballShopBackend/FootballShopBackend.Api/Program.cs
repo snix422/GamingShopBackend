@@ -1,10 +1,14 @@
 using FootballShopBackend.Api.Middlewares;
 using FootballShopBackend.Application;
+using FootballShopBackend.Infrastracture;
+using FootballShopBackend.Persistance;
 using Hangfire;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
-using System.Data.Entity;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -87,11 +91,39 @@ builder.Services.AddAuthorization(options =>
         .Build();
 });
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastracture(builder.Configuration);
+builder.Services.AddPersistance(builder.Configuration);
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+        Description = "Wklej sam token JWT"
+    });
+    c.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    {
+        {
+            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+            {
+                Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                {
+                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
 
 var app = builder.Build();
 
@@ -101,6 +133,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 app.UseMiddleware<ErrorHandlingMiddleware>();
 app.UseSerilogRequestLogging();
 app.UseHttpsRedirection();
@@ -109,19 +142,21 @@ app.UseCors("AllowFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
-IDashboardAuthorizationFilter dashboardAuth = app.Environment.IsDevelopment()
+/*IDashboardAuthorizationFilter dashboardAuth = app.Environment.IsDevelopment()
     ? new AllowAllDashboardAuthorizationFilter()
-    : new AdminDashboardAuthorizationFilter();
-app.UseHangfireDashboard("/hangfire", new DashboardOptions
+    : new AdminDashboardAuthorizationFilter();*/
+
+
+/*app.UseHangfireDashboard("/hangfire", new DashboardOptions
 {
     Authorization = new[] { dashboardAuth }
-});
+});*/
 
 app.MapControllers();
 
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<Context>();
+    var db = scope.ServiceProvider.GetRequiredService<FootballShopDbContext>();
     for (int attempts = 0; attempts < 5; attempts++)
     {
         try
@@ -132,7 +167,7 @@ using (var scope = app.Services.CreateScope())
         catch when (attempts < 5)
         {
             Thread.Sleep(TimeSpan.FromSeconds(5));
-            throw;
+            //throw;
         }
     }
 }

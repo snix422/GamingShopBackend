@@ -50,7 +50,7 @@ namespace FootballShopBackend.Api.Controllers
             return Ok(bestsellers);
         }
 
-        [HttpGet("products/leagues/${leagueName}")]
+         [HttpGet("products/leagues/${leagueName}")]
         public async Task<ActionResult<List<ProductDTO>>> GetProductsByLeague(string leagueName)
         {
             var products = await _mediator.Send(new GetProductsByLeagueQuery(leagueName));

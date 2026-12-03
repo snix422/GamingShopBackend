@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using FootballShopBackend.Application.Contracts.Persistance;
+using FootballShopBackend.Domain.Entities;
 using MediatR;
 
 namespace FootballShopBackend.Application.Features.Reviews.Queries.GetReviewDetail

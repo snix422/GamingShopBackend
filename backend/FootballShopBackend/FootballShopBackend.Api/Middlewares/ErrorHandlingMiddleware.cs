@@ -37,9 +37,9 @@ namespace FootballShopBackend.Api.Middlewares
 
             switch(exception)
             {
-                case ValidationException validationException:
+                case FootballShopBackend.Application.Exceptions.ValidationException appValidationException:
                     code = StatusCodes.Status400BadRequest;
-                    result = JsonSerializer.Serialize(new { error = "Validation error", details = validationException.Errors.Select(e => e.ErrorMessage) });
+                    result = JsonSerializer.Serialize(new { error = "Validation error", details = new[] { appValidationException.Message } });
                     break;
                 case NotFoundException notFoundException:
                     code = (int)HttpStatusCode.NotFound;

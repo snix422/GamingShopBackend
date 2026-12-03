@@ -7,7 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Reviews\Queries\GetReviewsList\GetProduic\" />
+    <Compile Remove="Features\Reviews\Queries\GetReviewsList\GetProduic\**" />
+    <EmbeddedResource Remove="Features\Reviews\Queries\GetReviewsList\GetProduic\**" />
+    <None Remove="Features\Reviews\Queries\GetReviewsList\GetProduic\**" />
   </ItemGroup>
 
   <ItemGroup>
