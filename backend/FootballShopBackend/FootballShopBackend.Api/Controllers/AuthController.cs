@@ -40,6 +40,7 @@ namespace FootballShopBackend.Api.Controllers
 
         
         [HttpPost("register")]
+        [AllowAnonymous]
         public async Task<IActionResult> Register([FromBody] RegisterCommand request)
         {
             var userId = await _mediator.Send(request);
@@ -53,6 +54,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpPost("login")]
+        [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] LoginCommand request)
         {
             var result = await _mediator.Send(request);

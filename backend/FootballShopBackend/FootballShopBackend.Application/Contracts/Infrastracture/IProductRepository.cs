@@ -8,11 +8,13 @@ using System.Threading.Tasks;
 
 namespace FootballShopBackend.Application.Contracts.Infrastracture
 {
-    public interface IProductRepository
+    public interface IProductRepository : IAsyncRepository<Product>
     {
         Task<List<Product>> GetProductsByName(string name);
         Task<List<Product>> GetProductsByTeam(string teamName);
         Task<List<Product>> GetProductsByLeague(string leagueName);
         Task<List<Product>> GetBestsellers();
+
+        Task<Product?> GetProductWithDetailsAsync(Guid id);
     }
 }

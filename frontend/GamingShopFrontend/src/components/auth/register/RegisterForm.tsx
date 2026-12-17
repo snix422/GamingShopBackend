@@ -1,11 +1,10 @@
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import {
   signUpSchema,
   type SignUpFormValues,
 } from "../../../schemas/signUpSchema";
 import Button from "../../buttons/Button";
 import { zodResolver } from "@hookform/resolvers/zod";
-import useAuth from "../../../hooks/useAuth";
 import Input from "../../ui/Input";
 
 type SignUpProps = {
@@ -27,15 +26,8 @@ const RegisterForm: React.FC<SignUpProps> = ({
     resolver: zodResolver(signUpSchema),
   });
 
-  const { registerUser, registerIsLoading, registerError } = useAuth();
-
-  const onSubmit: SubmitHandler<SignUpFormValues> = async (data) => {
-    console.log(data);
-    await handleRegister(data);
-  };
-
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form onSubmit={handleSubmit(handleRegister)}>
       <Input
         label="E-mail"
         type="email"
@@ -72,16 +64,10 @@ const RegisterForm: React.FC<SignUpProps> = ({
         error={errors.phone?.message}
         {...register("phone")}
       />
-      <Button
-        type="submit"
-        className="w-full mt-2"
-        isLoading={registerIsLoading}
-      >
-        {registerIsLoading ? "Rejestracja..." : "Zaloguj się"}
+      <Button type="submit" className="w-full mt-2" isLoading={isLoading}>
+        {isLoading ? "Rejestracja..." : "Zaloguj się"}
       </Button>
-      {registerError?.response?.data.message && (
-        <p className="text-red-500">{registerError.response.data.message}</p>
-      )}
+      {registrationError && <p className="text-red-500">{registrationError}</p>}
     </form>
   );
 };

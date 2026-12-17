@@ -1,15 +1,14 @@
-import { AxiosResponse } from "axios";
-import { ProductType } from "../types/Product";
-import apiClient from "./axiosConfig";
-import { productArraySchema } from "../schemas/productSchema";
+import type { AxiosResponse } from "axios";
+import type { ProductType } from "../types/Product";
+import { api } from "../lib/axiosClient";
+import { productSchema } from "../components/schemas/productSchema";
 
-export const getProductById = async (slug: string): Promise<ProductType> => {
-  const res: AxiosResponse<ProductType> = await apiClient.get(`/products`, {
-    params: { slug },
-  });
-  const parsed = productArraySchema.safeParse(res.data);
+export const getProductById = async (id: string): Promise<ProductType> => {
+  const res: AxiosResponse<ProductType> = await api.get(`/products/${id}`);
+  const parsed = productSchema.safeParse(res);
   if (!parsed.success) {
+    console.error(parsed.error.issues);
     throw new Error("Invalid data structure from API");
   }
-  return parsed.data[0];
+  return parsed.data;
 };

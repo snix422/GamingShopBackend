@@ -5,6 +5,7 @@ using FootballShopBackend.Application.Features.Reviews.Commands.UpdateReview;
 using FootballShopBackend.Application.Features.Reviews.Queries.GetReviewDetail;
 using FootballShopBackend.Application.Features.Reviews.Queries.GetReviewsList;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FootballShopBackend.Api.Controllers
@@ -41,6 +42,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpDelete("reviews/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult> DeleteReview(Guid id)
         {
             await _mediator.Send(new DeleteReviewCommand(id));
@@ -48,6 +50,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpPut("reviews/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult> UpdateReview(Guid id, [FromBody] UpdateReviewCommand command)
         {
             await _mediator.Send(command);

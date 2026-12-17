@@ -1,13 +1,13 @@
-import { AxiosResponse } from "axios";
-import { ProductType } from "../types/Product";
-import apiClient from "./axiosConfig";
-import { productsArraySchema } from "../schemas/productSchema";
+import type { AxiosResponse } from "axios";
+import type { ProductType } from "../types/Product";
+import { api } from "../lib/axiosClient";
+import { productsArraySchema } from "../components/schemas/productSchema";
 
 export const getProductsByQuery = async (
   query: string,
   signal: AbortSignal,
 ): Promise<ProductType[]> => {
-  const res: AxiosResponse<ProductType[]> = await apiClient.get("/products", {
+  const res: AxiosResponse<ProductType[]> = await api.get("/products", {
     signal,
   });
   const parsed = productsArraySchema.safeParse(res.data);

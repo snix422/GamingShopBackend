@@ -1,4 +1,4 @@
-import { ProductType } from "../../types/Product";
+import type { ProductType } from "../../types/Product";
 import ProductCardPlaceholder from "../placeholders/ProductCardPlaceholder";
 import React from "react";
 

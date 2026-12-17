@@ -1,40 +1,33 @@
-i;
-import React, { useState } from "react";
-import type { SignUpType } from "../../../types/SignUpFormType";
+import RegisterForm from "./RegisterForm";
+import type { SignUpFormValues } from "../../../schemas/signUpSchema";
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
+import useAuth from "../../../hooks/useAuth";
 
 const SignUpContainer = () => {
-  const [registrationError, setRegistrationError] = useState<string | null>(
-    null,
-  );
-  const [isLoading, setIsLoading] = useState(false);
+  const { registerUser, registerIsLoading, registerError } = useAuth();
+  const navigate = useNavigate();
 
-  const onSubmit = async (formData: SignUpType) => {
-    setIsLoading(true);
-    setRegistrationError(null);
+  const onSubmit = async (formData: SignUpFormValues) => {
     try {
-      console.log("test rejestracja");
-      const userCredential = await createUserWithEmailAndPassword(
-        auth,
-        formData.email,
-        formData.password,
-      );
-      const token = await getIdToken(userCredential.user);
+      await registerUser(formData);
+      toast.success("Zarejestrowano pomyślnie!");
+      navigate("/login");
     } catch (error) {
-      if (error instanceof Error) {
-        setRegistrationError(error.message);
-      } else {
-        setRegistrationError("Nieudało się zarejestrować. Nieoczekiwany błąd");
-      }
-    } finally {
-      setIsLoading(false);
+      console.error("Błąd rejestracji:", error);
     }
   };
+
+  const errorMessage =
+    registerError?.response?.data?.message ||
+    (registerError ? "Nie udało się zarejestrować. Spróbuj ponownie." : null);
+
   return (
     <main>
-      <SignUpForm
+      <RegisterForm
         handleRegister={onSubmit}
-        registrationError={registrationError}
-        isLoading={isLoading}
+        registrationError={errorMessage}
+        isLoading={registerIsLoading}
       />
     </main>
   );

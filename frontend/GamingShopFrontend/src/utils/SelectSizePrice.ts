@@ -1,4 +1,4 @@
-import { ProductType, SizeArrayType } from "../types/Product";
+import type { ProductType, SizeArrayType } from "../types/Product";
 
 export const selectSizePrice = (
   product: ProductType,

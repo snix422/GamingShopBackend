@@ -12,9 +12,9 @@ namespace FootballShopBackend.Application.Features.Leagues.Commands.CreateLeague
             RuleFor(x => x.Country)
                 .NotEmpty().WithMessage("Country is required.")
                 .MaximumLength(100).WithMessage("Country must not exceed 100 characters.");
-            RuleFor(x => x.ImageUrl)
+            /*RuleFor(x => x.ImageUrl)
                 .NotEmpty().WithMessage("Image URL is required.")
-                .MaximumLength(200).WithMessage("Image URL must not exceed 200 characters.");
+                .MaximumLength(200).WithMessage("Image URL must not exceed 200 characters.");*/
         }
     }
 }

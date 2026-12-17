@@ -1,10 +1,10 @@
-import { AxiosResponse } from "axios";
-import { ProductType } from "../types/Product";
-import apiClient from "./axiosConfig";
-import { productsArraySchema } from "../schemas/productSchema";
+import type { AxiosResponse } from "axios";
+import type { ProductType } from "../types/Product";
+import { productsArraySchema } from "../components/schemas/productSchema";
+import { api } from "../lib/axiosClient";
 
 export const getAllProducts = async (): Promise<ProductType[]> => {
-  const res: AxiosResponse<ProductType[]> = await apiClient.get("/products");
+  const res: AxiosResponse<ProductType[]> = await api.get("/products");
   const parsed = productsArraySchema.safeParse(res.data);
   if (!parsed.success) {
     console.error(parsed.error);

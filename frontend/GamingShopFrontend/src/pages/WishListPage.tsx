@@ -1,5 +1,5 @@
 import Heading from "../components/Headings/Heading";
-import useWishList from "../hooks/useWishList";
+
 import useAuth from "../hooks/useAuth";
 import WishList from "../components/wishlist/WishList";
 import WishListItem from "../components/wishlist/WishListItem";

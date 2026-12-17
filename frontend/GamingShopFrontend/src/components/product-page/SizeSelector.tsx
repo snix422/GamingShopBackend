@@ -1,8 +1,8 @@
-import { SizeArrayType } from "../../types/Product";
+import type { SizeArrayType } from "../../types/Product";
 import React from "react";
 
 interface SizeSelectorProps {
-  sizes: SizeArrayType[];
+  sizes?: SizeArrayType[];
   selectedSize: SizeArrayType | null;
   onSizeSelect: (size: SizeArrayType) => void;
   errorSize: string | null;
@@ -24,7 +24,7 @@ const SizeSeletor: React.FC<SizeSelectorProps> = ({
         Wybierz rozmiar:
       </h3>
       <div className="flex gap-2">
-        {sizes.map((s) => (
+        {sizes?.map((s) => (
           <button
             key={s.size}
             onClick={() => onSizeSelect({ size: s.size, price: s.price })}

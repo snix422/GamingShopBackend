@@ -1,18 +1,17 @@
-import { useReviews } from "../../hooks/useReviews";
 import CommentsList from "./CommentsList";
 import CommentItem from "./CommentItem";
 import Heading from "../Headings/Heading";
 import AddCommentForm from "./AddCommentForm";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { ReviewProduct } from "../../types/ReviewProduct";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import type { ReviewProduct } from "../../types/ReviewProduct";
 import useAuth from "../../hooks/useAuth";
-import useFetchUsers from "../../hooks/useFetchUsers";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import React from "react";
 import toast from "react-hot-toast";
+import useReviews from "../../hooks/useReviews";
 
 interface CommentSectionProps {
-  productId: number;
+  productId: string;
 }
 
 export interface ReviewFormType {
@@ -28,9 +27,9 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
     addReviewLoading,
     addReviewError,
   } = useReviews(productId);
-  const { users } = useFetchUsers();
   const { user } = useAuth();
-  const [optimisticReviews, setOptimisticReviews] = useState<any[]>(reviews);
+  const [optimisticReviews, setOptimisticReviews] =
+    useState<ReviewProduct[]>(reviews);
 
   const formValidation = {
     review: {
@@ -49,11 +48,11 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
     reset,
   } = useForm<ReviewFormType>();
 
-  useEffect(() => {
+  /*useEffect(() => {
     if (!isLoading) {
       setOptimisticReviews(reviews);
     }
-  }, [isLoading, reviews]);
+  }, [isLoading, reviews]);*/
 
   let buttonText = "Dodaj komentarz";
   if (addReviewLoading) {
@@ -112,7 +111,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
         loading={isLoading}
         error={error}
         reviews={optimisticReviews}
-        viewFn={(d: any) => <CommentItem key={d.id} data={d} />}
+        viewFn={(d: ReviewProduct) => <CommentItem key={d.id} data={d} />}
       />
     </div>
   );

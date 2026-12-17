@@ -3,7 +3,7 @@ import React from "react";
 type HeadingProps = {
   level: number;
   children: string | string[];
-  className: string;
+  className?: string;
 };
 
 const Heading: React.FC<HeadingProps> = ({ level, children, className }) => {

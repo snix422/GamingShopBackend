@@ -5,6 +5,7 @@ using FootballShopBackend.Application.Features.Teams.Commands.UpdateTeam;
 using FootballShopBackend.Application.Features.Teams.Queries.GetTeamDetail;
 using FootballShopBackend.Application.Features.Teams.Queries.GetTeamsList;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FootballShopBackend.Api.Controllers
@@ -21,6 +22,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpGet("teams")]
+        [AllowAnonymous]
         public async Task<ActionResult<List<TeamDTO>>> GetAllTeams()
         {
             var teams = await _mediator.Send(new GetTeamsListQuery());
@@ -28,6 +30,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpGet("teams/{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<TeamDTO>> GetTeamById(Guid id)
         {
             var team = await _mediator.Send(new GetTeamDetailQuery(id));
@@ -35,6 +38,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpPost("teams")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<TeamDTO>> CreateTeam([FromBody] CreateTeamCommand command)
         {
             var team = await _mediator.Send(command);
@@ -42,6 +46,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpDelete("teams/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult> DeleteTeam(Guid id)
         {
             await _mediator.Send(new DeleteTeamCommand(id));
@@ -49,6 +54,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpPut("teams/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult> UpdateTeam(Guid id, [FromBody] UpdateTeamCommand command)
         {
             await _mediator.Send(command);

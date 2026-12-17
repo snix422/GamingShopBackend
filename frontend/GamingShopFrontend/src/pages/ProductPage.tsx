@@ -11,14 +11,14 @@ import { addProductToCart } from "../utils/AddProduct";
 import type { SizeArrayType } from "../types/Product";
 
 const ProductPage = () => {
-  const { slug } = useParams();
+  const { id } = useParams();
   const [selectedSize, setSelectedSize] = useState<SizeArrayType | null>(null);
   const [errorSize, setErrorSize] = useState<string | null>(null);
 
-  const { isLoading, error, product } = useProduct(slug);
+  const { isLoading, error, product } = useProduct(id);
   const dispatch = useAppDispatch();
 
-  const priceRangeProduct = product ? selectPriceRange(product) : null;
+  //const priceRangeProduct = product ? selectPriceRange(product) : null;
   const selectedPrice = product
     ? selectSizePrice(product, selectedSize)
     : undefined;
@@ -37,6 +37,8 @@ const ProductPage = () => {
     }
   };
 
+  console.log("ProductPage render", product);
+
   return (
     <ProductDetails
       product={product}
@@ -44,11 +46,11 @@ const ProductPage = () => {
       errorSize={errorSize}
       onAddToCart={handleAddToCart}
       onSizeSelect={handleSizeSelect}
-      priceRange={priceRangeProduct}
+      priceRange={"100-200"} // Placeholder value, replace with actual price range if needed
       selectedPrice={selectedPrice}
       isLoading={isLoading}
       error={error}
-      slug={slug}
+      slug={id}
     />
   );
 };

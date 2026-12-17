@@ -1,15 +1,19 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { act } from "react";
-import { Root } from "react-dom/client";
-import { RootState } from "../store";
-import { CartItemPayload, CartItemType } from "../../types/CartItem";
-import { toast } from "react-hot-toast";
+import type { CartItemType } from "../../types/CartItem";
+import type { CartItemPayload } from "../../types/CartItem";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { RootState } from "../store";
+import { toast } from "sonner";
+
+export type CartItemIdentifier = {
+  id: CartItemType["id"]; // automatycznie pobierze dokładny typ id z CartItemType (number lub string)
+  size: string;
+};
 
 export type initialStateType = {
   items: CartItemType[];
 };
 
-const initialState: any = {
+const initialState: initialStateType = {
   items: [],
 };
 
@@ -37,10 +41,10 @@ const cartSlice = createSlice({
       }
       toast.success("Produkt dodany do koszyka");
     },
-    decreaseAmount: (state, action: PayloadAction<any>) => {
+    decreaseAmount: (state, action: PayloadAction<CartItemIdentifier>) => {
       const existItem = state.items.find(
-        (item: any) =>
-          item.id === action.payload.id && item.size == action.payload.size,
+        (item: CartItemType) =>
+          item.id === action.payload.id && item.size === action.payload.size,
       );
       console.log(existItem, "remove");
       if (!existItem) {
@@ -49,7 +53,7 @@ const cartSlice = createSlice({
       }
       if (existItem.amount <= 1) {
         state.items = state.items.filter(
-          (item: any) =>
+          (item: CartItemType) =>
             !(
               item.id === action.payload.id && item.size === action.payload.size
             ),
@@ -59,7 +63,7 @@ const cartSlice = createSlice({
         });
         return;
       }
-      const newCart = state.items.map((item: any) =>
+      const newCart = state.items.map((item: CartItemType) =>
         item.id === existItem.id && item.size === existItem.size
           ? { ...item, amount: existItem.amount - 1 }
           : item,
@@ -69,10 +73,10 @@ const cartSlice = createSlice({
         icon: "ℹ️",
       });
     },
-    removeFromCart: (state, action: PayloadAction<any>) => {
+    removeFromCart: (state, action: PayloadAction<CartItemIdentifier>) => {
       console.log(state.items);
       const newCart = state.items.filter(
-        (item: any) =>
+        (item: CartItemType) =>
           !(item.id === action.payload.id && item.size === action.payload.size),
       );
       state.items = newCart;
@@ -81,10 +85,10 @@ const cartSlice = createSlice({
       });
     },
     clearCart: (state) => {
-      ((state.items = []),
-        toast("Koszyk został opróżniony!", {
-          icon: "ℹ️",
-        }));
+      state.items = [];
+      toast("Koszyk został opróżniony!", {
+        icon: "ℹ️",
+      });
     },
   },
 });

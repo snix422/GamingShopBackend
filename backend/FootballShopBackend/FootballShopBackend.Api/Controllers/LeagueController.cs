@@ -5,6 +5,7 @@ using FootballShopBackend.Application.Features.Leagues.Commands.UpdateLeague;
 using FootballShopBackend.Application.Features.Leagues.Queries.GetLeagueDetail;
 using FootballShopBackend.Application.Features.Leagues.Queries.GetLeaguesList;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FootballShopBackend.Api.Controllers
@@ -18,7 +19,9 @@ namespace FootballShopBackend.Api.Controllers
         {
             _mediator = mediator;
         }
+
         [HttpGet("leagues")]
+        [AllowAnonymous]
         public async Task<ActionResult<List<LeagueDTO>>> GetAllLeagues()
         {
             var leagues = await _mediator.Send(new GetLeaguesListQuery());
@@ -26,6 +29,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpGet("leagues/{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<LeagueDTO>> GetLeagueById(Guid id)
         {
             var league = await _mediator.Send(new GetLeagueDetailQuery(id));
@@ -34,6 +38,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpPost("leagues")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<LeagueDTO>> CreateLeague([FromBody] CreateLeagueCommand command)
         {
             var league = await _mediator.Send(command);
@@ -41,6 +46,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpDelete("leagues/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult> DeleteLeague(Guid id)
         {
             await _mediator.Send(new DeleteLeagueCommand(id));
@@ -48,6 +54,7 @@ namespace FootballShopBackend.Api.Controllers
         }
 
         [HttpPut("leagues/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<LeagueDTO>> UpdateLeague(Guid id, [FromBody] UpdateLeagueCommand command)
         {
             if (id != command.LeagueId)

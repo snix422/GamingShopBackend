@@ -7,29 +7,32 @@ using FootballShopBackend.Application.Features.Products.Queries.GetCoursesList;
 using FootballShopBackend.Application.Features.Products.Queries.GetProductDetail;
 using FootballShopBackend.Application.Features.Products.Queries.GetProductsByLeague;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FootballShopBackend.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ProductController : Controller
+    public class ProductsController : Controller
     {
         private readonly IMediator _mediator;
 
-        public ProductController(IMediator mediator)
+        public ProductsController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
-        [HttpGet("products")]
+        [HttpGet()]
+        [AllowAnonymous]
         public async Task<ActionResult<List<ProductDTO>>> GetAllProducts()
         {
             var products = await _mediator.Send(new GetProductsListQuery());
             return Ok(products);
         }
 
-        [HttpGet("products/{id}")]
+        [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<ProductDTO>> GetProductById(Guid id)
         {
             var product = await _mediator.Send(new GetProductDetailQuery(id));
@@ -42,7 +45,8 @@ namespace FootballShopBackend.Api.Controllers
             return Ok(product);
         }
 
-        [HttpGet("products/bestsellers")]
+        [HttpGet("bestsellers")]
+        [AllowAnonymous]
         public async Task<ActionResult<List<ProductDTO>>> GetBestsellers()
         {
             var bestsellers = await _mediator.Send(new GetBestsellersQuery());
@@ -50,7 +54,8 @@ namespace FootballShopBackend.Api.Controllers
             return Ok(bestsellers);
         }
 
-         [HttpGet("products/leagues/${leagueName}")]
+        [HttpGet("leagues/${leagueName}")]
+        [AllowAnonymous]
         public async Task<ActionResult<List<ProductDTO>>> GetProductsByLeague(string leagueName)
         {
             var products = await _mediator.Send(new GetProductsByLeagueQuery(leagueName));
@@ -58,14 +63,16 @@ namespace FootballShopBackend.Api.Controllers
             return Ok(products);
         }
 
-        [HttpPost("products")]
+        [HttpPost()]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ProductDTO>> CreateProduct([FromBody] CreateProductCommand command)
         {
             var product = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetProductById), new { id = product }, product);
         }
 
-        [HttpDelete("products/{id}")]
+        [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult> DeleteProduct(Guid id)
         {
             await _mediator.Send(new DeleteProductCommand(id));
@@ -73,7 +80,8 @@ namespace FootballShopBackend.Api.Controllers
             return NoContent();
         }
 
-        [HttpPut("products/{id}")]
+        [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ProductDTO>> UpdateProduct(Guid id, [FromBody] UpdateProductCommand command)
         {
             if (id != command.ProductId)

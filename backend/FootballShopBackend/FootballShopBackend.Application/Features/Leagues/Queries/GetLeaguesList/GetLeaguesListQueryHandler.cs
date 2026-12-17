@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using FootballShopBackend.Application.Contracts.Persistance;
+using FootballShopBackend.Domain.Entities;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -13,9 +14,9 @@ namespace FootballShopBackend.Application.Features.Leagues.Queries.GetLeaguesLis
     {
 
         private readonly IMapper _mapper;
-        private readonly IAsyncRepository<LeagueVm> _asyncRepository;
+        private readonly IAsyncRepository<League> _asyncRepository;
 
-        public GetLeaguesListQueryHandler(IMapper mapper, IAsyncRepository<LeagueVm> asyncRepository)
+        public GetLeaguesListQueryHandler(IMapper mapper, IAsyncRepository<League> asyncRepository)
         {
             _mapper = mapper;
             _asyncRepository = asyncRepository;

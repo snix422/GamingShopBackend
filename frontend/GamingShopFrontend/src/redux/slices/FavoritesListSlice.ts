@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { ProductType } from "../../types/Product";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { ProductType } from "../../types/Product";
 
 interface favoritesListType {
   favoritesProducts: ProductType[];

@@ -23,6 +23,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FootballShopBackend.Application.Features.Products.Queries.GetBestsellers;
 
 namespace FootballShopBackend.Application.Profiles
 {
@@ -47,6 +48,9 @@ namespace FootballShopBackend.Application.Profiles
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ReviewId));
 
             CreateMap<Product, ProductListVm>()
+                .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name));
+
+            CreateMap<Product, BestsellerVm>()
                 .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name));
 
             CreateMap<Product, ProductDetailVm>()

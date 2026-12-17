@@ -8,7 +8,7 @@ namespace FootballShopBackend.Application.Features.Products.Queries.GetProductDe
 {
     public class ProductDetailVm
     {
-        public Guid ProductId { get; set; }
+        public Guid Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public double Price { get; set; }
         public string Description { get; set; } = string.Empty;
@@ -19,7 +19,10 @@ namespace FootballShopBackend.Application.Features.Products.Queries.GetProductDe
 
         public string LeagueName { get; set; } = string.Empty;
 
-        public string Slug => Name?.ToLower().Replace(" ", "-") ?? string.Empty;
+        public string Slug => Name?
+    .ToLower()
+    .Replace(" ", "-")
+    .Replace("/", "-") ?? string.Empty;
 
     }
 }

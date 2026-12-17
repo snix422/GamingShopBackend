@@ -3,7 +3,7 @@ import { getReviewsByProduct } from "../api/getReviews";
 import { sendReviewProduct } from "../api/sendReviewProduct";
 import type { ReviewProduct } from "../types/ReviewProduct";
 
-const useReviews = (productId: number) => {
+const useReviews = (productId: string) => {
   const queryClient = useQueryClient();
 
   const { isLoading, error, data } = useQuery({

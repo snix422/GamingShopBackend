@@ -1,19 +1,14 @@
-import toast from "react-hot-toast";
-import { ReviewProduct } from "../types/ReviewProduct";
-import apiClient from "./axiosConfig";
-import { reviewSchema } from "../schemas/reviewSchema";
+import type { ReviewProduct } from "../types/ReviewProduct";
+import { reviewSchema } from "../components/schemas/reviewSchema";
+import { api } from "../lib/axiosClient";
 
 export const sendReviewProduct = async (
   review: ReviewProduct,
 ): Promise<void> => {
   const parsed = reviewSchema.safeParse(review);
   if (!parsed.success) {
-    toast.error("Nieprawidłowy dane opinii");
     throw new Error("Nieprawidłowy dane opinii");
   }
 
-  if (!review) {
-    throw Error("Brak informacji o opinii");
-  }
-  await apiClient.post("/reviews", review);
+  await api.post("/reviews", review);
 };

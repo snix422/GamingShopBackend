@@ -1,4 +1,4 @@
-import { ProductType } from "../types/Product";
+import type { ProductType } from "../types/Product";
 
 export const selectPriceRange = (singleProduct: ProductType | []) => {
   if (!Array.isArray(singleProduct)) {

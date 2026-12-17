@@ -18,8 +18,10 @@ const CommentsList: React.FC<CommentsListProps> = ({
   if (error) {
     return (
       <div className="flex flex-col items-center">
-        <Heading level={2} className="text-red text-2xl">
-          {error}
+        <Heading level={2}>
+          {error instanceof Error
+            ? error.message
+            : "Wystąpił błąd podczas pobierania opinii"}
         </Heading>
       </div>
     );

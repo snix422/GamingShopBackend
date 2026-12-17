@@ -1,9 +1,9 @@
-import { Dispatch } from "@reduxjs/toolkit";
+import type { Dispatch } from "@reduxjs/toolkit";
 import { addToCart } from "../redux/slices/CartSlice";
-import { SizeArrayType } from "../types/Product";
+import type { SizeArrayType, ProductType } from "../types/Product";
 
 export const addProductToCart = (
-  product: any,
+  product: ProductType,
   selectedSize: SizeArrayType,
   dispatch: Dispatch,
 ) => {

@@ -1,3 +1,5 @@
+import BestsellersContainer from "../components/bestsellers/BestsellersContainer";
+
 const Home = () => {
   return (
     <main>

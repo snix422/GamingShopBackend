@@ -1,4 +1,4 @@
-import { ProductType, SizeArrayType } from "../../types/Product";
+import type { ProductType, SizeArrayType } from "../../types/Product";
 import Heading from "../Headings/Heading";
 import ProductPagePlaceholder from "../placeholders/ProductPagePlaceholder";
 import AddToCartButton from "./AddToCartButton";
@@ -58,11 +58,16 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
   return (
     <main className="w-[100vw] min-h-[100vh] flex flex-col items-center gap-12 lg:pt-8 xl:pt-12 2xl:pt-24  ">
       <div className="w-full flex max-lg:flex-col max-lg:pt-12 max-lg:items-center max-lg:gap-8 justify-evenly items-center">
-        <ProductImage image={product.image} name={product?.name} />
+        <ProductImage image={product.imageUrl} name={product?.name} />
         <div className="flex-1 flex flex-col max-lg:items-center">
           <ProductInfo product={product} />
           <SizeSelector
-            sizes={product.size}
+            sizes={[
+              { size: "S", price: product.price },
+              { size: "M", price: product.price },
+              { size: "L", price: product.price },
+              { size: "XL", price: product.price },
+            ]}
             selectedSize={selectedSize}
             onSizeSelect={onSizeSelect}
             errorSize={errorSize}

@@ -68,6 +68,14 @@ namespace FootballShopBackend.Persistance.Repositories
                 .OrderBy(p => p.Name)
                 .ToListAsync();
         }
+
+        public async Task<Product?> GetProductWithDetailsAsync(Guid id)
+        {
+            return await _dbContext.Products
+                .Include(p => p.Team)
+                .ThenInclude(t => t.League)
+                .FirstOrDefaultAsync(p => p.Id == id);
+        }
     }
     
 }

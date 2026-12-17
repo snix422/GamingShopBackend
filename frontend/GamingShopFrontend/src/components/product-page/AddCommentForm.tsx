@@ -1,5 +1,5 @@
-import { FieldErrors, UseFormRegister } from "react-hook-form";
-import { ReviewFormType } from "./CommentSection";
+import type { FieldErrors, UseFormRegister } from "react-hook-form";
+import type { ReviewFormType } from "./CommentSection";
 import { Alert } from "@mui/material";
 import React from "react";
 

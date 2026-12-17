@@ -1,4 +1,4 @@
-import { ProductType } from "../../types/Product";
+import type { ProductType } from "../../types/Product";
 import React from "react";
 
 interface ProductInfoProps {
@@ -13,9 +13,9 @@ const ProductInfo: React.FC<ProductInfoProps> = ({ product }) => {
       </h1>
       <div className="flex max-lg:flex-col gap-2 items-center">
         <span className="w-[15vw] max-lg:w-[30vw] max-sm:w-[50vw] px-3 py-1 bg-gray-200 text-center rounded-md font-semibold">
-          {product.league}
+          {product.teamName}
         </span>
-        {product.isRecommended && (
+        {product && (
           <span className="w-[15vw] max-lg:w-[30vw] max-sm:w-[50vw] px-3 py-1 bg-blue-400 text-white text-center text-red rounded-md font-semibold">
             Polecany produkt
           </span>

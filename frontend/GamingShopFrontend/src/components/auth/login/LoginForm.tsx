@@ -30,10 +30,10 @@ const SignInForm: React.FC<SignInProps> = ({
   const { login, loginIsLoading, loginError: authLoginError } = useAuth();
 
   const onSubmit: SubmitHandler<SignInFormValues> = async (data) => {
-    await handleLogin(data);
+    await login(data);
   };
 
-  console.log(loginError);
+  console.log(authLoginError);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
