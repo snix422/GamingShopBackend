@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using FootballShopBackend.Application.Contracts.Infrastracture;
 using FootballShopBackend.Application.Contracts.Persistance;
 using FootballShopBackend.Domain.Entities;
 using MediatR;
@@ -9,17 +10,17 @@ namespace FootballShopBackend.Application.Features.Products.Queries.GetCoursesLi
     {
 
         private readonly IMapper _mapper;
-        private readonly IAsyncRepository<Product> _asyncRepository;
+        private readonly IProductRepository _productRepository;
 
-        public GetCoursesListQueryHandler(IMapper mapper, IAsyncRepository<Product> asyncRepository)
+        public GetCoursesListQueryHandler(IMapper mapper, IProductRepository productRepository)
         {
             _mapper = mapper;
-            _asyncRepository = asyncRepository;
+            _productRepository = productRepository;
         }
 
         public async Task<List<ProductListVm>> Handle(GetProductsListQuery request, CancellationToken cancellationToken)
         {
-            var allProducts = (await _asyncRepository.ListAllAsync()).OrderBy(p => p.Name);
+            var allProducts = (await _productRepository.GetProductsWithDetailsAsync()).OrderBy(p => p.Name);
             return _mapper.Map<List<ProductListVm>>(allProducts);
         }
     }

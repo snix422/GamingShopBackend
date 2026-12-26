@@ -1,0 +1,49 @@
+---
+description: Frontend rules - modern white & green design with Tailwind
+globs: frontend/**/*.{tsx,jsx,vue,css,scss,html,ts,js}
+alwaysApply: false
+---
+
+# Frontend Rules
+
+## Design System
+- Styl: nowoczesny, czysty, minimalistyczny
+- Główne kolory:
+  - Tło: white / gray-50
+  - Tekst główny: gray-900
+  - Tekst drugorzędny: gray-600
+  - Primary (zielony): emerald-600 / green-600
+  - Primary hover: emerald-700
+  - Akcenty: emerald-50 / emerald-100
+- Zaokrąglenia: rounded-xl / rounded-2xl
+- Cienie: shadow-sm / shadow-md
+- Spacing: p-4, p-6, gap-4, gap-6, space-y-4
+- Font: systemowy lub Inter (jeśli dostępny)
+
+## Tailwind
+- Używaj tylko klas Tailwind (bez custom CSS, jeśli nie jest konieczne)
+- Mobile-first
+- Responsive: sm:, md:, lg:, xl:
+- Stany: hover:, focus:, active:, disabled:
+
+## Architektura
+- Komponenty w: frontend/src/components/
+- Strony / widoki w: frontend/src/pages/ lub frontend/src/views/
+- Jeden komponent = jeden plik
+- Nazwy komponentów: PascalCase
+- Małe, reużywalne komponenty
+- Unikaj zbyt głębokiego zagnieżdżania
+- Logika biznesowa poza komponentami UI (hooki / serwisy)
+
+## Kod
+- Czytelny i zwięzły
+- Semantic HTML (header, main, section, nav, button, a)
+- Dostępność: alt, aria, focus states
+- Responsywność obowiązkowa
+- Animacje: transition-all duration-200
+- Przyciski i linki muszą mieć hover + focus
+
+## Przykłady stylów
+- Przycisk primary: `bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-medium transition-all`
+- Karta: `bg-white rounded-2xl shadow-md p-6`
+- Input: `border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500`

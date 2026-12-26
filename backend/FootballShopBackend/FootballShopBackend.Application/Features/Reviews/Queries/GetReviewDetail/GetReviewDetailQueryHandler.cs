@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using FootballShopBackend.Application.Contracts.Infrastracture;
 using FootballShopBackend.Application.Contracts.Persistance;
 using FootballShopBackend.Domain.Entities;
 using MediatR;
@@ -8,19 +9,19 @@ namespace FootballShopBackend.Application.Features.Reviews.Queries.GetReviewDeta
     public class GetReviewDetailQueryHandler : IRequestHandler<GetReviewDetailQuery, ReviewDetailVm>
     {
         private readonly IMapper _mapper;
-        private readonly IAsyncRepository<Review> _asyncRepository;
+        private readonly IReviewRepository _reviewRepository;
 
-        public GetReviewDetailQueryHandler(IMapper mapper, IAsyncRepository<Review> asyncRepository)
+        public GetReviewDetailQueryHandler(IMapper mapper, IReviewRepository reviewRepository)
         {
             _mapper = mapper;
-            _asyncRepository = asyncRepository;
+            _reviewRepository = reviewRepository;
         }
 
         public async Task<ReviewDetailVm> Handle(GetReviewDetailQuery request, CancellationToken cancellationToken)
         {
-            var product = await _asyncRepository.GetByIdAsync(request.ReviewId);
-            var productDetailDto = _mapper.Map<ReviewDetailVm>(product);
-            return productDetailDto;
+            var review = await _reviewRepository.GetByIdAsync(request.ReviewId);
+            var reviewDetailDto = _mapper.Map<ReviewDetailVm>(review);
+            return reviewDetailDto;
         }
     }
 }

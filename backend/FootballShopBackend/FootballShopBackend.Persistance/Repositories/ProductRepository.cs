@@ -20,9 +20,13 @@ namespace FootballShopBackend.Persistance.Repositories
 
         public async Task<List<Product>> GetProductsByName(string name)
         {
-            var query = _dbContext.Products.AsQueryable();
+            var query = _dbContext.Products
+                .Include(p => p.Team)
+                .ThenInclude(t => t.League)
+                .AsQueryable();
 
-            if(!string.IsNullOrWhiteSpace(name))
+
+            if (!string.IsNullOrWhiteSpace(name))
             {
                 query = query.Where(p => p.Name.ToLower().Contains(name.ToLower()));
             }
@@ -48,7 +52,10 @@ namespace FootballShopBackend.Persistance.Repositories
 
         public async Task<List<Product>> GetProductsByLeague(string leagueName)
         {
-            var query = _dbContext.Products.Include(p => p.Team).AsQueryable();
+            var query = _dbContext.Products
+                .Include(p => p.Team)
+                .ThenInclude(t => t.League)
+                .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(leagueName))
             {
@@ -62,7 +69,10 @@ namespace FootballShopBackend.Persistance.Repositories
 
         public async Task<List<Product>> GetBestsellers()
         {
-            var query = _dbContext.Products.Include(p => p.Team).AsQueryable();
+            var query = _dbContext.Products
+                .Include(p => p.Team)
+                .ThenInclude(t => t.League)
+                .AsQueryable();
 
             return await query
                 .OrderBy(p => p.Name)
@@ -76,6 +86,16 @@ namespace FootballShopBackend.Persistance.Repositories
                 .ThenInclude(t => t.League)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
+
+        public async Task<IReadOnlyList<Product>> GetProductsWithDetailsAsync()
+        {
+            return await _dbContext.Products
+                .Include(p => p.Team)
+                .ThenInclude(t => t.League)
+                .ToListAsync();
+        }
+
+
     }
     
 }

@@ -16,5 +16,6 @@ namespace FootballShopBackend.Application.Contracts.Infrastracture
         Task<List<Product>> GetBestsellers();
 
         Task<Product?> GetProductWithDetailsAsync(Guid id);
+        Task<IReadOnlyList<Product>> GetProductsWithDetailsAsync();
     }
 }

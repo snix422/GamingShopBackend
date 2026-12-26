@@ -24,6 +24,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using FootballShopBackend.Application.Features.Products.Queries.GetBestsellers;
+using FootballShopBackend.Application.DTOs;
 
 namespace FootballShopBackend.Application.Profiles
 {
@@ -48,10 +49,12 @@ namespace FootballShopBackend.Application.Profiles
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ReviewId));
 
             CreateMap<Product, ProductListVm>()
-                .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name));
+                .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name))
+                .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.Team.League.Name));
 
             CreateMap<Product, BestsellerVm>()
-                .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name));
+                .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name))
+                .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.Team.League.Name));
 
             CreateMap<Product, ProductDetailVm>()
                 .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name))
@@ -88,6 +91,9 @@ namespace FootballShopBackend.Application.Profiles
             CreateMap<RegisterCommand, RegisterUserVM>();
 
             CreateMap<LoginCommand, LoginUserVM>();
+
+            CreateMap<User, UserDTO>();
+                
 
         }
 

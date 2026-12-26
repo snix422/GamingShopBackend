@@ -3,7 +3,7 @@ import type { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import type { SignInFormType } from "../types/SignInFormType";
 import type { BackendError } from "../types/api";
-import { getCurrentUser, signIn, signUp } from "../api/auth/auth";
+import { getCurrentUser, logOut, signIn, signUp } from "../api/auth/auth";
 import type { ResponseLogin } from "../types/auth";
 import type { SignUpFormValues } from "../schemas/signUpSchema";
 import { toast } from "sonner";
@@ -50,6 +50,7 @@ const useAuth = () => {
   });
 
   const logOutMutation = useMutation({
+    mutationFn: logOut,
     onSuccess() {
       toast.success("Wylogowano!");
       queryClient.setQueryData(["user"], null);

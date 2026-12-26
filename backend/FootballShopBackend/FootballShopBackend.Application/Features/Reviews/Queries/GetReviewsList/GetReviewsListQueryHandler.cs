@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using FootballShopBackend.Application.Contracts.Infrastracture;
 using FootballShopBackend.Application.Contracts.Persistance;
 using FootballShopBackend.Domain.Entities;
 using MediatR;
@@ -8,17 +9,17 @@ namespace FootballShopBackend.Application.Features.Reviews.Queries.GetReviewsLis
     public class GetReviewsListQueryHandler : IRequestHandler<GetReviewsListQuery, List<ReviewListVm>>
     {
         private readonly IMapper _mapper;
-        private readonly IAsyncRepository<Review> _asyncRepository;
+        private readonly IReviewRepository _reviewRepository;
 
-        public GetReviewsListQueryHandler(IMapper mapper, IAsyncRepository<Review> asyncRepository)
+        public GetReviewsListQueryHandler(IMapper mapper, IReviewRepository reviewRepository)
         {
             _mapper = mapper;
-            _asyncRepository = asyncRepository;
+            _reviewRepository = reviewRepository;
         }
 
         public async Task<List<ReviewListVm>> Handle(GetReviewsListQuery request, CancellationToken cancellationToken)
         {
-            var reviews = (await _asyncRepository.ListAllAsync()).OrderBy(r => r.PublicationDate).ToList();
+            var reviews = (await _reviewRepository.ListAllAsync()).OrderBy(r => r.PublicationDate).ToList();
 
             return _mapper.Map<List<ReviewListVm>>(reviews);
         }

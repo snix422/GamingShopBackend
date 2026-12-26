@@ -20,7 +20,7 @@ namespace FootballShopBackend.Application.Features.Products.Queries.GetBestselle
             public string Description { get; set; } = string.Empty;
 
             public string TeamName { get; set; } = string.Empty;
-
+            public string LeagueName { get; set; } = string.Empty;
             public Double Price { get; set; }
        
     }

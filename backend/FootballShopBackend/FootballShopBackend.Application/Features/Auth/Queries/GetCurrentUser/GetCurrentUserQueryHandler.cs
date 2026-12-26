@@ -2,6 +2,7 @@
 using FootballShopBackend.Application.Contracts.Infrastracture;
 using FootballShopBackend.Application.Contracts.Persistance;
 using FootballShopBackend.Application.DTOs;
+using FootballShopBackend.Domain.Entities;
 using MediatR;
 using System;
 using System.Collections.Generic;

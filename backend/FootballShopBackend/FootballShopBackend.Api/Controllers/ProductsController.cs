@@ -54,7 +54,7 @@ namespace FootballShopBackend.Api.Controllers
             return Ok(bestsellers);
         }
 
-        [HttpGet("leagues/${leagueName}")]
+        [HttpGet("leagues/{leagueName}")]
         [AllowAnonymous]
         public async Task<ActionResult<List<ProductDTO>>> GetProductsByLeague(string leagueName)
         {

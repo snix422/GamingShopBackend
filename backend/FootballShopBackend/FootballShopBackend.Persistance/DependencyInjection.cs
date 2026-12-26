@@ -64,6 +64,7 @@ namespace FootballShopBackend.Persistance
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<ITeamRepository, TeamRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IReviewRepository, ReviewRepository>();
             return services;
         }
     }
