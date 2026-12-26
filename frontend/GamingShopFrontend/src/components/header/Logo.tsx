@@ -8,7 +8,7 @@ const Logo = () => {
       className="absolute left-10 max-sm:left-4 max-sm:text-base text-2xl text-black"
       to="/"
     >
-      <span>Logo</span>
+      <span>FootballShop</span>
     </Link>
   );
 };

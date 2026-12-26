@@ -19,7 +19,7 @@ const PriceSelect: React.FC<PriceSelectProps> = ({
         data-testid="price-select"
       >
         <MenuItem value="">
-          <em>Sortuj cenę</em>
+          <em>Sortuj według ceny</em>
         </MenuItem>
         <MenuItem data-testid="desc" value="desc">
           Malejąco

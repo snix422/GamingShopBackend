@@ -1,64 +1,67 @@
-import React from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import {
   signInSchema,
   type SignInFormValues,
 } from "../../../schemas/signInSchema";
-import useAuth from "../../../hooks/useAuth";
-import Button from "../../buttons/Button";
 import type { SignInFormType } from "../../../types/SignInFormType";
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import Button from "../../buttons/Button";
 import Input from "../../ui/Input";
+import { authButtonClassName, authInputClassName } from "../AuthShell";
 
-type SignInProps = {
-  handleLogin: (data: SignInFormType) => Promise<void> | void;
+type LoginFormProps = {
+  handleLogin: (data: SignInFormType) => void;
   loginError: string | null;
   isLoading: boolean;
 };
 
-const SignInForm: React.FC<SignInProps> = ({
+const LoginForm = ({
   handleLogin,
   loginError,
   isLoading,
-}) => {
+}: LoginFormProps) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<SignInFormValues>({ resolver: zodResolver(signInSchema) });
 
-  const { login, loginIsLoading, loginError: authLoginError } = useAuth();
-
-  const onSubmit: SubmitHandler<SignInFormValues> = async (data) => {
-    await login(data);
+  const onSubmit: SubmitHandler<SignInFormValues> = (data) => {
+    handleLogin(data);
   };
 
-  console.log(authLoginError);
-
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <Input
-        id="E-mail"
+        id="login-email"
         label="E-mail"
         type="email"
+        autoComplete="email"
         placeholder="jan@kowalski.pl"
         error={errors.email?.message}
+        className={authInputClassName}
         {...register("email")}
       />
       <Input
-        id="password"
+        id="login-password"
         label="Hasło"
         type="password"
-        placeholder="Write password..."
+        autoComplete="current-password"
+        placeholder="Twoje hasło"
         error={errors.password?.message}
+        className={authInputClassName}
         {...register("password")}
       />
-      <Button type="submit" className="w-full mt-2" isLoading={loginIsLoading}>
-        {loginIsLoading ? "Logowanie..." : "Zaloguj się"}
+      {loginError && (
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600" role="alert">
+          {loginError}
+        </p>
+      )}
+      <Button type="submit" className={authButtonClassName} isLoading={isLoading}>
+        {isLoading ? "Logowanie..." : "Zaloguj się"}
       </Button>
-      {loginError && <p className="text-red-500">{loginError}</p>}
     </form>
   );
 };
 
-export default SignInForm;
+export default LoginForm;

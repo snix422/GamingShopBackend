@@ -21,7 +21,7 @@ const SearchForm = () => {
       >
         <InputBase
           sx={{ ml: 1, flex: 1 }}
-          placeholder="Wyszukaj produkt"
+          placeholder="Wyszukaj koszulkę"
           onChange={handleInputChange}
           data-testid="search-input"
         />

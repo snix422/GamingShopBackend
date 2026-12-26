@@ -52,7 +52,7 @@ const useAuth = () => {
   const logOutMutation = useMutation({
     mutationFn: logOut,
     onSuccess() {
-      toast.success("Wylogowano!");
+      toast.success("Wylogowano pomyślnie.");
       queryClient.setQueryData(["user"], null);
       navigate("/");
     },

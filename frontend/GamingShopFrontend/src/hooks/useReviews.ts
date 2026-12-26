@@ -15,17 +15,17 @@ const useReviews = (productId: string) => {
   const addMutation = useMutation({
     mutationFn: sendReviewProduct,
     onMutate: async (newReview: ReviewProduct) => {
-      const toastId = toast.loading("Dodawanie opinii");
+      const toastId = toast.loading("Dodawanie opinii...");
       await queryClient.cancelQueries({
         queryKey: ["reviews-query-key", productId],
       });
       return { toastId };
     },
     onSuccess: (data, newReview, context) => {
-      toast.success("Dodano pomyślnie opinię", { id: context?.toastId });
+      toast.success("Opinia została dodana.", { id: context?.toastId });
     },
     onError: (err, newReview, context) => {
-      toast.error("Wystąpił problem z dodaniem opinii");
+      toast.error("Nie udało się dodać opinii. Spróbuj ponownie.");
     },
     onSettled: () => {
       queryClient.invalidateQueries({

@@ -1,7 +1,7 @@
 const AdminDashboardPage = () => {
   return (
     <main>
-      <h2>Panel Administracyjny</h2>
+      <h2>Panel administracyjny</h2>
     </main>
   );
 };

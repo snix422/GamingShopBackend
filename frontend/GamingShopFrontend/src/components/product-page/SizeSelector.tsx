@@ -21,7 +21,7 @@ const SizeSeletor: React.FC<SizeSelectorProps> = ({
   return (
     <div className="flex flex-col max-lg:items-center gap-4 mb-6">
       <h3 className="text-lg md:text-xl font-semibold mb-2">
-        Wybierz rozmiar:
+        Wybierz rozmiar koszulki:
       </h3>
       <div className="flex gap-2">
         {sizes?.map((s) => (
@@ -40,7 +40,7 @@ const SizeSeletor: React.FC<SizeSelectorProps> = ({
       </div>
       <div className="text-xl font-semibold mb-4">
         Cena:{" "}
-        {selectedSize ? `${price} PLN` : `Przedział cenowy: ${priceRange}`}
+        {selectedSize ? `${price} zł` : `Przedział cenowy: ${priceRange}`}
       </div>
       {errorSize && <p className="text-red-300 font-bold">{errorSize}</p>}
     </div>

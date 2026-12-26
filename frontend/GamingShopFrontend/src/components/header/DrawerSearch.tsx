@@ -52,7 +52,7 @@ const DrawerSearch: React.FC<DrawerSearchProps> = ({ isOpen, onClose }) => {
               outline: "none",
             },
           }}
-          placeholder="Wyszukaj produkt"
+          placeholder="Wyszukaj koszulkę"
           onChange={handleInputChange}
         />
         <IconButton type="button" sx={{ p: "10px" }} aria-label="search">

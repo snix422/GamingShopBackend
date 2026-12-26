@@ -18,7 +18,7 @@ const WishList: React.FC<WishListProps> = ({
   if (error)
     return (
       <p className="text-2xl text-red-500 underline">
-        Wystąpił problem z pobraniem Bestsellerów. Przepraszamy za utrudnienia
+        Nie udało się pobrać ulubionych koszulek. Spróbuj ponownie później.
       </p>
     );
   if (isLoading) {

@@ -26,7 +26,7 @@ const WishListItem: React.FC<WishListItemProps> = ({ data, removeItem }) => {
           to={`/product/${data.slug}`}
           className="text-sm text-blue-500 hover:text-blue-700 transition-colors"
         >
-          Zobacz więcej
+          Zobacz koszulkę
         </Link>
       </div>
       {/* Ikona usuwania */}

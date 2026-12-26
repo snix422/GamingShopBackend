@@ -49,7 +49,7 @@ const ProductsContainer = () => {
   return (
     <main className="w-[100vw] min-h-[50vh] flex flex-col gap-24 pt-12 bg-green-300">
       <Heading className="text-2xl text-red-800" level={2}>
-        Nasze Produkty
+        Katalog koszulek
       </Heading>
       <FilterSelect>
         <CategorySelect

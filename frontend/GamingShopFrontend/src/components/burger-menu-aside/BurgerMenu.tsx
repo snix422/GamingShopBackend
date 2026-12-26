@@ -18,7 +18,7 @@ const BurgerMenu: React.FC<BurgerMenuProps> = ({ user, setOpen }) => {
             to="/products"
             onClick={() => setOpen(false)}
           >
-            Sklep
+            Koszulki
           </Link>
         </li>
       </ul>

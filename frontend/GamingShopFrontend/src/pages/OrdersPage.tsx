@@ -1,7 +1,7 @@
 const OrdersPage = () => {
   return (
     <main>
-      <h2>Zamówienia</h2>
+      <h2>Twoje zamówienia</h2>
     </main>
   );
 };

@@ -15,7 +15,7 @@ const Menu: React.FC<MenuProps> = ({ isAuth }) => {
             className="text-xl text-black hover:text-blue-600 transition duration-300"
             to="/products"
           >
-            Sklep
+            Koszulki
           </Link>
         </li>
       </ul>

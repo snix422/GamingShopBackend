@@ -16,4 +16,4 @@ description: Tworzy nową stronę z sekcjami w stylu biało-zielonym. Używaj pr
 - Hero
 - Features / Benefits
 - CTA
-- Footer
+- Footer`

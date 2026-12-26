@@ -39,7 +39,7 @@ const cartSlice = createSlice({
         const newItem = { ...action.payload, amount: 1 };
         state.items.push(newItem);
       }
-      toast.success("Produkt dodany do koszyka");
+      toast.success("Koszulka została dodana do koszyka.");
     },
     decreaseAmount: (state, action: PayloadAction<CartItemIdentifier>) => {
       const existItem = state.items.find(
@@ -48,7 +48,7 @@ const cartSlice = createSlice({
       );
       console.log(existItem, "remove");
       if (!existItem) {
-        toast.error("Nie znaleziono produktu do usunięca");
+        toast.error("Nie znaleziono koszulki do usunięcia");
         return;
       }
       if (existItem.amount <= 1) {
@@ -58,7 +58,7 @@ const cartSlice = createSlice({
               item.id === action.payload.id && item.size === action.payload.size
             ),
         );
-        toast("Produkt został usunięty!", {
+        toast("Koszulka została usunięta z koszyka.", {
           icon: "ℹ️",
         });
         return;
@@ -69,7 +69,7 @@ const cartSlice = createSlice({
           : item,
       );
       state.items = newCart;
-      toast("Ilość została zmniejszona!", {
+      toast("Zmniejszono liczbę sztuk w koszyku.", {
         icon: "ℹ️",
       });
     },
@@ -80,13 +80,13 @@ const cartSlice = createSlice({
           !(item.id === action.payload.id && item.size === action.payload.size),
       );
       state.items = newCart;
-      toast("Produkt został usunięty!", {
+      toast("Koszulka została usunięta z koszyka.", {
         icon: "ℹ️",
       });
     },
     clearCart: (state) => {
       state.items = [];
-      toast("Koszyk został opróżniony!", {
+      toast("Koszyk został opróżniony.", {
         icon: "ℹ️",
       });
     },

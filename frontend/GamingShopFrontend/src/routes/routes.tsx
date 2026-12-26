@@ -5,6 +5,7 @@ import ErrorState from "../components/layouts/ErrorState";
 import Home from "../pages/Home";
 import ProductPage from "../pages/ProductPage";
 import ShopPage from "../pages/ShopPage";
+import SearchResultPage from "../pages/SearchResultPage";
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
 import ProtectedRoutes from "./ProtectedRoutes";
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "products", element: <ShopPage /> },
       { path: "products/:id", element: <ProductPage /> },
+      { path: "search", element: <SearchResultPage /> },
       { path: "login", element: <LoginPage /> },
       { path: "register", element: <RegisterPage /> },
 

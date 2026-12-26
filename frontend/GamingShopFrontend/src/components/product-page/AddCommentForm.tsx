@@ -51,7 +51,7 @@ const AddCommentForm: React.FC<AddCommentFormProps> = ({
         {...register("review", formValidation.review)}
         className="w-[30%] max-lg:w-[50%] max-sm:w-[80%] px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-md"
         type="textarea"
-        placeholder="Dodaj komentarz..."
+        placeholder="Napisz opinię o tej koszulce..."
       />
       {errors.review?.message ? (
         <Alert severity="error">{errors.review.message}</Alert>

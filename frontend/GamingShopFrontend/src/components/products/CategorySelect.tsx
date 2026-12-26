@@ -15,13 +15,13 @@ const CategorySelect: React.FC<CategorySelectProps> = ({
   return (
     <Select
       value={selectedCategory}
-      label="Sortuj po kategorii"
+      label="Filtruj według ligi"
       onChange={(e) => onChangeCategory(e.target.value)}
       displayEmpty
       data-testid="select"
     >
       <MenuItem value="">
-        <em>Sortuj po kategorii</em>
+        <em>Filtruj według ligi</em>
       </MenuItem>
       {leagues.map((l: string, index: number) => (
         <MenuItem key={index} value={l}>

@@ -18,7 +18,7 @@ const BestsellersList: React.FC<BestsellersListProps> = ({
   if (error)
     return (
       <p className="text-2xl text-red-500 underline">
-        Wystąpił problem z pobraniem Bestsellerów. Przepraszamy za utrudnienia
+        Nie udało się pobrać polecanych koszulek. Spróbuj ponownie później.
       </p>
     );
   if (isLoading) {

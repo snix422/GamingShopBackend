@@ -54,7 +54,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
     }
   }, [isLoading, reviews]);*/
 
-  let buttonText = "Dodaj komentarz";
+  let buttonText = "Dodaj opinię";
   if (addReviewLoading) {
     buttonText = "Dodawanie...";
   } else if (addReviewError) {
@@ -65,7 +65,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
     formData: ReviewFormType,
   ) => {
     if (!user) {
-      toast.error("Nie można dodać komentarza, nie znamy autora");
+      toast.error("Aby dodać opinię, zaloguj się ponownie.");
       return;
     }
     const newReview: ReviewProduct = {
@@ -89,7 +89,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
   return (
     <div className="flex flex-col items-center w-[100%] gap-4">
       <Heading level={1} className="text-2xl">
-        Opinie
+        Opinie o koszulce
       </Heading>
       {user ? (
         <AddCommentForm
@@ -103,7 +103,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
         />
       ) : (
         <Heading level={2} className="text-xl underline">
-          Aby dodać opinię musisz być zalogowany
+          Zaloguj się, aby dodać opinię o tej koszulce
         </Heading>
       )}
 

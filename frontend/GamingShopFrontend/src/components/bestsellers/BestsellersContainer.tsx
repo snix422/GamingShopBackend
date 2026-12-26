@@ -8,9 +8,9 @@ const BestsellersContainer = () => {
   const { isLoading, error, bestsellers } = useBestsellers();
 
   return (
-    <section className="w-[100vw] min-h-[100vh] flex flex-col items-center gap-4">
+    <section className="flex min-h-[100vh] w-full flex-col items-center gap-4">
       <Heading level={2} className="text-4xl pt-4 font-bold underline">
-        Polecane
+        Polecane koszulki
       </Heading>
       <BestsellersList
         bestsellers={bestsellers}

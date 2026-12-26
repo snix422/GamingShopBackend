@@ -49,7 +49,7 @@ const ShopPage = () => {
   return (
     <main className="flex flex-col items-center gap-2 pt-12">
       <Heading className="text-3xl font-bold underline" level={2}>
-        Nasze Produkty
+        Katalog koszulek
       </Heading>
       <FilterSelect>
         <CategorySelect

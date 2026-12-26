@@ -20,7 +20,9 @@ const ErrorState: React.FC<ErrorStateProps> = ({ message }) => {
       </svg>
 
       <h3 className="text-lg font-semibold text-red-700">Wystąpił błąd</h3>
-      <p className="text-red-600 mb-4">{message}</p>
+      <p className="text-red-600 mb-4">
+        {message ?? "Nie udało się wczytać tej części FootballShop."}
+      </p>
 
       {/*onRetry && (
         <button 

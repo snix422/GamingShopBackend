@@ -6,7 +6,7 @@ interface SuspenseLayoutProps {
 
 const SuspenseLayout = ({ children }: SuspenseLayoutProps) => (
   <Suspense
-    fallback={<div className="p-4 text-center">Ładowanie aplikacji...</div>}
+    fallback={<div className="p-4 text-center">Ładowanie FootballShop...</div>}
   >
     {children}
   </Suspense>

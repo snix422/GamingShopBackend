@@ -1,21 +1,20 @@
-import RegisterForm from "./RegisterForm";
-import type { SignUpFormValues } from "../../../schemas/signUpSchema";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import useAuth from "../../../hooks/useAuth";
+import type { SignUpFormValues } from "../../../schemas/signUpSchema";
+import RegisterForm from "./RegisterForm";
 
-const SignUpContainer = () => {
+const RegisterContainer = () => {
   const { registerUser, registerIsLoading, registerError } = useAuth();
   const navigate = useNavigate();
 
-  const onSubmit = async (formData: SignUpFormValues) => {
-    try {
-      await registerUser(formData);
-      toast.success("Zarejestrowano pomyślnie!");
-      navigate("/login");
-    } catch (error) {
-      console.error("Błąd rejestracji:", error);
-    }
+  const onSubmit = (formData: SignUpFormValues) => {
+    registerUser(formData, {
+      onSuccess: () => {
+        toast.success("Konto zostało utworzone. Możesz się zalogować.");
+        navigate("/login");
+      },
+    });
   };
 
   const errorMessage =
@@ -23,14 +22,12 @@ const SignUpContainer = () => {
     (registerError ? "Nie udało się zarejestrować. Spróbuj ponownie." : null);
 
   return (
-    <main>
-      <RegisterForm
-        handleRegister={onSubmit}
-        registrationError={errorMessage}
-        isLoading={registerIsLoading}
-      />
-    </main>
+    <RegisterForm
+      handleRegister={onSubmit}
+      registrationError={errorMessage}
+      isLoading={registerIsLoading}
+    />
   );
 };
 
-export default SignUpContainer;
+export default RegisterContainer;

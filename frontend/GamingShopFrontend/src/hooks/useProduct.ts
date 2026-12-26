@@ -12,7 +12,7 @@ const useProduct = (id: string | undefined) => {
   if (!id) {
     return {
       isLoading: false,
-      error: "Nie znaleziono produktu",
+      error: "Nie znaleziono koszulki",
       product: null,
     };
   }

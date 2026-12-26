@@ -1,40 +1,24 @@
-import { useNavigate } from "react-router-dom";
+import useAuth from "../../../hooks/useAuth";
 import type { SignInFormType } from "../../../types/SignInFormType";
-import { useState } from "react";
-import SignInForm from "./LoginForm";
+import LoginForm from "./LoginForm";
 
 const LoginContainer = () => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [loginError, setLoginError] = useState<string | null>(null);
-  const navigate = useNavigate();
+  const { login, loginIsLoading, loginError } = useAuth();
 
-  const handleLogin = async (formData: SignInFormType) => {
-    setIsLoading(true);
-    setLoginError(null);
-    try {
-      await signInWithEmailAndPassword(auth, formData.email, formData.password);
-      setLoginError(null);
-      toast.success("Zalogowano pomyślnie");
-      navigate("/");
-    } catch (error) {
-      if (error instanceof Error) {
-        setLoginError(error.message);
-      } else {
-        setLoginError("Nieudało się zalogować. Nieoczekiwany błąd");
-      }
-    } finally {
-      setIsLoading(false);
-    }
+  const handleLogin = (formData: SignInFormType) => {
+    login(formData);
   };
 
+  const errorMessage =
+    loginError?.response?.data?.message ||
+    (loginError ? "Nie udało się zalogować. Spróbuj ponownie." : null);
+
   return (
-    <main className="w-full h-[95vh] bg-blue-600">
-      <SignInForm
-        handleLogin={handleLogin}
-        loginError={loginError}
-        isLoading={isLoading}
-      />
-    </main>
+    <LoginForm
+      handleLogin={handleLogin}
+      loginError={errorMessage}
+      isLoading={loginIsLoading}
+    />
   );
 };
 

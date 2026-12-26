@@ -38,18 +38,18 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
   }
 
   if (!slug) {
-    return <h2>Problem z wczytaniem strony produktu</h2>;
+    return <h2>Nie udało się wczytać strony koszulki</h2>;
   }
 
   if (!product) {
-    return <h2>Nie znaleziono produktu</h2>;
+    return <h2>Nie znaleziono koszulki</h2>;
   }
 
   if (error) {
     return (
       <main className="w-[100vw] h-[100vh] flex justify-center items-center">
         <Heading level={2} className="text-2xl font-bold text-red-800">
-          Wystąpił problem z wczytaniem produktu. Przepraszamy za utrudnienia
+          Nie udało się wczytać koszulki. Spróbuj ponownie później.
         </Heading>
       </main>
     );
@@ -71,7 +71,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
             selectedSize={selectedSize}
             onSizeSelect={onSizeSelect}
             errorSize={errorSize}
-            priceRange={priceRange ?? "Brak widełek dla produktu"}
+            priceRange={priceRange ?? "Brak widełek cenowych dla tej koszulki"}
             price={selectedPrice ?? 0}
           />
           <AddToCartButton onAddToCart={onAddToCart} />

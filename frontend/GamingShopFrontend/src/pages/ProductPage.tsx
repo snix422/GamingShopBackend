@@ -33,7 +33,7 @@ const ProductPage = () => {
       setErrorSize(null);
       addProductToCart(product, selectedSize, dispatch);
     } else {
-      setErrorSize("Wybierz rozmiar produktu");
+      setErrorSize("Wybierz rozmiar koszulki");
     }
   };
 

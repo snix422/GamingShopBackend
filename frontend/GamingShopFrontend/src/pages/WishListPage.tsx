@@ -23,7 +23,7 @@ const WishListPage = () => {
         <>
           {" "}
           <Heading level={1} className="text-4xl font-bold">
-            Lista ulubionych: {String(wishList.length)}
+            Ulubione koszulki: {String(wishList.length)}
           </Heading>
           {wishList.length > 0 ? (
             <WishList
@@ -38,13 +38,13 @@ const WishListPage = () => {
             />
           ) : (
             <Heading level={1} className="text-3xl text-red">
-              Brak ulubionych produktów. Dodaj coś aby tutaj zobaczyć
+              Nie masz jeszcze ulubionych koszulek. Dodaj model z katalogu.
             </Heading>
           )}
         </>
       ) : (
         <div className="w-full flex flex-col items-center gap-8">
-          <h1>Zaloguj się aby zobaczyć i dodać ulubione</h1>
+          <h1>Zaloguj się, aby zobaczyć ulubione koszulki</h1>
           <Link className="text-2xl underline" to={"/"}>
             Kontynuuj zakupy
           </Link>

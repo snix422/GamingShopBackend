@@ -17,7 +17,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({ product }) => {
         </span>
         {product && (
           <span className="w-[15vw] max-lg:w-[30vw] max-sm:w-[50vw] px-3 py-1 bg-blue-400 text-white text-center text-red rounded-md font-semibold">
-            Polecany produkt
+            Polecana koszulka
           </span>
         )}
       </div>

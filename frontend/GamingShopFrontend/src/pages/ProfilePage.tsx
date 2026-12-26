@@ -1,7 +1,7 @@
 const ProfilePage = () => {
   return (
     <main>
-      <h2>Profil</h2>
+      <h2>Twój profil</h2>
     </main>
   );
 };
