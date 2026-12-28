@@ -1,6 +1,5 @@
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import type { ReviewFormType } from "./CommentSection";
-import { Alert } from "@mui/material";
 import React from "react";
 
 interface ValidationRule {
@@ -43,22 +42,26 @@ const AddCommentForm: React.FC<AddCommentFormProps> = ({
   formValidation,
 }) => {
   return (
-    <form
-      onSubmit={onSubmit}
-      className="flex flex-col items-center gap-4 w-[100%]"
-    >
-      <input
+    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      <label htmlFor="product-review" className="sr-only">
+        Opinia o koszulce
+      </label>
+      <textarea
+        id="product-review"
         {...register("review", formValidation.review)}
-        className="w-[30%] max-lg:w-[50%] max-sm:w-[80%] px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-md"
-        type="textarea"
+        rows={4}
         placeholder="Napisz opinię o tej koszulce..."
+        className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 shadow-sm transition-all duration-200 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
       />
       {errors.review?.message ? (
-        <Alert severity="error">{errors.review.message}</Alert>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600" role="alert">
+          {errors.review.message}
+        </p>
       ) : null}
       <button
         type="submit"
-        className="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-lg transition duration-300 ease-in-out"
+        disabled={addReviewLoading}
+        className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-emerald-600 px-6 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         {buttonText}
       </button>

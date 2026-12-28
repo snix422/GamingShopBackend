@@ -12,6 +12,7 @@ export const productSchema = z.object({
   imageUrl: z.string().url(),
   description: z.string(),
   teamName: z.string(),
+  leagueName: z.string().optional(),
   price: z.number(),
 });
 

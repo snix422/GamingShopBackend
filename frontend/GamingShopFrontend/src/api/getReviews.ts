@@ -6,7 +6,7 @@ export const getReviewsByProduct = async (
   idProduct: string,
 ): Promise<ReviewProduct[]> => {
   const res = await api.get(`/reviews/${idProduct}`);
-  const parsed = reviewSchemaArray.safeParse(res.data);
+  const parsed = reviewSchemaArray.safeParse(res);
   if (!parsed.success) {
     throw new Error("Invalid data structure from API");
   }

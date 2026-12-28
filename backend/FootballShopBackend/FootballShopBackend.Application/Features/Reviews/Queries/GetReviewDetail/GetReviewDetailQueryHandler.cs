@@ -6,7 +6,7 @@ using MediatR;
 
 namespace FootballShopBackend.Application.Features.Reviews.Queries.GetReviewDetail
 {
-    public class GetReviewDetailQueryHandler : IRequestHandler<GetReviewDetailQuery, ReviewDetailVm>
+    public class GetReviewDetailQueryHandler : IRequestHandler<GetReviewDetailQuery, List<ReviewDetailVm>>
     {
         private readonly IMapper _mapper;
         private readonly IReviewRepository _reviewRepository;
@@ -17,11 +17,10 @@ namespace FootballShopBackend.Application.Features.Reviews.Queries.GetReviewDeta
             _reviewRepository = reviewRepository;
         }
 
-        public async Task<ReviewDetailVm> Handle(GetReviewDetailQuery request, CancellationToken cancellationToken)
+        public async Task<List<ReviewDetailVm>> Handle(GetReviewDetailQuery request, CancellationToken cancellationToken)
         {
-            var review = await _reviewRepository.GetByIdAsync(request.ReviewId);
-            var reviewDetailDto = _mapper.Map<ReviewDetailVm>(review);
-            return reviewDetailDto;
+            var review = await _reviewRepository.GetReviewsByProductIdAsync(request.ReviewId);
+            return _mapper.Map<List<ReviewDetailVm>>(review);
         }
     }
 }

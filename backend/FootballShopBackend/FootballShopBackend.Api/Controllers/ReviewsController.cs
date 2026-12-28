@@ -12,36 +12,39 @@ namespace FootballShopBackend.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ReviewController : Controller
+    public class ReviewsController : Controller
     {
        private readonly IMediator _mediator;
-       public ReviewController(IMediator mediator)
+       public ReviewsController(IMediator mediator)
        {
             _mediator = mediator;
        }
 
-        [HttpGet("reviews")]
+
+        [AllowAnonymous]
+        [HttpGet()]
         public async Task<ActionResult<List<ReviewDTO>>> GetAllReviews()
         {
             var reviews = await _mediator.Send(new GetReviewsListQuery());
             return Ok(reviews);
         }
 
-        [HttpGet("reviews/{id}")]
-        public async Task<ActionResult<ReviewDTO>> GetReviewById(Guid id)
+        [AllowAnonymous]
+        [HttpGet("{id}")]
+        public async Task<ActionResult<List<ReviewDetailVm>>> GetReviewById(Guid id)
         {
             var review = await _mediator.Send(new GetReviewDetailQuery(id));
             return Ok(review);
         }
 
-        [HttpPost("reviews")]
+        [HttpPost()]
         public async Task<ActionResult<ReviewDTO>> CreateReview([FromBody] CreateReviewCommand command)
         {
             var review = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetReviewById), new { id = review }, review);
         }
 
-        [HttpDelete("reviews/{id}")]
+        [HttpDelete("{id}")]
         [Authorize(Roles = "Admin")]
         public async Task<ActionResult> DeleteReview(Guid id)
         {
@@ -49,7 +52,7 @@ namespace FootballShopBackend.Api.Controllers
             return NoContent();
         }
 
-        [HttpPut("reviews/{id}")]
+        [HttpPut("{id}")]
         [Authorize(Roles = "Admin")]
         public async Task<ActionResult> UpdateReview(Guid id, [FromBody] UpdateReviewCommand command)
         {

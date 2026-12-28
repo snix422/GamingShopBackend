@@ -9,11 +9,11 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ id, className, type, label, error, ...props }, ref) => {
     return (
-      <div className="w-full space-y-2">
+      <div className="flex w-full flex-col gap-3">
         {label && (
           <label
             htmlFor={id}
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-700"
+            className="text-sm font-medium leading-6 text-gray-700 peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
           >
             {label}
           </label>
@@ -33,7 +33,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         />
 
         {error && (
-          <p className="text-sm text-red-500 font-medium animate-in fade-in slide-in-from-top-1">
+          <p className="text-sm font-medium leading-6 text-red-500 animate-in fade-in slide-in-from-top-1">
             {error}
           </p>
         )}

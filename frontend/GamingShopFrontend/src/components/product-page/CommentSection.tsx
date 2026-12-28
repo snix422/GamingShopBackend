@@ -1,6 +1,5 @@
 import CommentsList from "./CommentsList";
 import CommentItem from "./CommentItem";
-import Heading from "../Headings/Heading";
 import AddCommentForm from "./AddCommentForm";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { ReviewProduct } from "../../types/ReviewProduct";
@@ -40,6 +39,8 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
       },
     },
   };
+
+  console.log(reviews, "reviews");
 
   const {
     register,
@@ -87,10 +88,15 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
   };
 
   return (
-    <div className="flex flex-col items-center w-[100%] gap-4">
-      <Heading level={1} className="text-2xl">
-        Opinie o koszulce
-      </Heading>
+    <section className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-6">
+      <div className="mb-6 space-y-2">
+        <h2 className="m-0! text-xl! font-semibold! text-gray-900! sm:text-2xl!">
+          Opinie o koszulce
+        </h2>
+        <p className="text-sm text-gray-600">
+          Sprawdź, co sądzą inni kibice, i podziel się swoją opinią.
+        </p>
+      </div>
       {user ? (
         <AddCommentForm
           onSubmit={handleSubmit(onSubmit)}
@@ -102,18 +108,20 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
           formValidation={formValidation}
         />
       ) : (
-        <Heading level={2} className="text-xl underline">
+        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
           Zaloguj się, aby dodać opinię o tej koszulce
-        </Heading>
+        </p>
       )}
 
-      <CommentsList
-        loading={isLoading}
-        error={error}
-        reviews={optimisticReviews}
-        viewFn={(d: ReviewProduct) => <CommentItem key={d.id} data={d} />}
-      />
-    </div>
+      <div className="mt-6">
+        <CommentsList
+          loading={isLoading}
+          error={error}
+          reviews={optimisticReviews}
+          viewFn={(d: ReviewProduct) => <CommentItem key={d.id} data={d} />}
+        />
+      </div>
+    </section>
   );
 };
 

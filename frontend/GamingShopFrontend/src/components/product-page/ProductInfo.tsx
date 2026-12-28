@@ -7,21 +7,21 @@ interface ProductInfoProps {
 
 const ProductInfo: React.FC<ProductInfoProps> = ({ product }) => {
   return (
-    <div className="flex flex-col max-lg:items-center gap-4">
-      <h1 className="text-2xl md:text-3xl font-bold mb-4 max-sm:w-4/5">
-        {product.name}
-      </h1>
-      <div className="flex max-lg:flex-col gap-2 items-center">
-        <span className="w-[15vw] max-lg:w-[30vw] max-sm:w-[50vw] px-3 py-1 bg-gray-200 text-center rounded-md font-semibold">
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium uppercase tracking-wide text-emerald-700">
           {product.teamName}
         </span>
         {product && (
-          <span className="w-[15vw] max-lg:w-[30vw] max-sm:w-[50vw] px-3 py-1 bg-blue-400 text-white text-center text-red rounded-md font-semibold">
+          <span className="rounded-full bg-emerald-600 px-3 py-1 text-xs font-medium text-white">
             Polecana koszulka
           </span>
         )}
       </div>
-      <p className="mb-6 text-gray-700 max-lg:text-base text-xl max-sm:w-4/5">
+      <h1 className="m-0! text-2xl! font-semibold! tracking-tight! text-gray-900! sm:text-3xl!">
+        {product.name}
+      </h1>
+      <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
         {product.description}
       </p>
     </div>

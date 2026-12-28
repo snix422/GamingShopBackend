@@ -7,12 +7,8 @@ interface AddToCartButtonProps {
 const AddToCartButton: React.FC<AddToCartButtonProps> = ({ onAddToCart }) => {
   return (
     <button
-      className="w-[15vw] max-lg:w-[30vw] max-sm:w-[50vw]
-        bg-green-500 text-white font-semibold py-3 px-6 
-    rounded-lg transition duration-300 ease-in-out
-    hover:bg-green-600 hover:shadow-lg active:scale-95
-    focus:outline-none focus:ring-2 focus:ring-green-400
-        "
+      type="button"
+      className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-emerald-600 px-6 text-base font-medium text-white shadow-sm transition-all duration-200 hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:bg-emerald-700"
       onClick={onAddToCart}
     >
       Dodaj do koszyka

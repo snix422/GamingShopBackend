@@ -30,10 +30,10 @@ const RegisterForm = ({
   return (
     <form
       onSubmit={handleSubmit(handleRegister)}
-      className="space-y-4"
+      className="flex flex-col gap-6"
       noValidate
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
         <Input
           id="register-first-name"
           label="Imię"
@@ -76,7 +76,7 @@ const RegisterForm = ({
         className={authInputClassName}
         {...register("phone")}
       />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
         <Input
           id="register-password"
           label="Hasło"

@@ -31,7 +31,7 @@ const LoginForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6" noValidate>
       <Input
         id="login-email"
         label="E-mail"

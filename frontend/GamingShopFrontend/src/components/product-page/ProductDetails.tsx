@@ -1,5 +1,4 @@
 import type { ProductType, SizeArrayType } from "../../types/Product";
-import Heading from "../Headings/Heading";
 import ProductPagePlaceholder from "../placeholders/ProductPagePlaceholder";
 import AddToCartButton from "./AddToCartButton";
 import CommentSection from "./CommentSection";
@@ -21,6 +20,9 @@ interface ProductDetailsProps {
   slug: string | undefined;
 }
 
+const statusClassName =
+  "mx-auto flex min-h-[50vh] w-full max-w-7xl items-center justify-center px-4 py-12 text-center sm:px-6 lg:px-8";
+
 const ProductDetails: React.FC<ProductDetailsProps> = ({
   product,
   selectedSize,
@@ -38,28 +40,40 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
   }
 
   if (!slug) {
-    return <h2>Nie udało się wczytać strony koszulki</h2>;
+    return (
+      <main className={statusClassName}>
+        <h2 className="m-0! text-xl! font-semibold! text-gray-900! sm:text-2xl!">
+          Nie udało się wczytać strony koszulki
+        </h2>
+      </main>
+    );
   }
 
   if (!product) {
-    return <h2>Nie znaleziono koszulki</h2>;
+    return (
+      <main className={statusClassName}>
+        <h2 className="m-0! text-xl! font-semibold! text-gray-900! sm:text-2xl!">
+          Nie znaleziono koszulki
+        </h2>
+      </main>
+    );
   }
 
   if (error) {
     return (
-      <main className="w-[100vw] h-[100vh] flex justify-center items-center">
-        <Heading level={2} className="text-2xl font-bold text-red-800">
+      <main className={statusClassName}>
+        <h2 className="m-0! text-xl! font-semibold! text-red-700! sm:text-2xl!">
           Nie udało się wczytać koszulki. Spróbuj ponownie później.
-        </Heading>
+        </h2>
       </main>
     );
   }
 
   return (
-    <main className="w-[100vw] min-h-[100vh] flex flex-col items-center gap-12 lg:pt-8 xl:pt-12 2xl:pt-24  ">
-      <div className="w-full flex max-lg:flex-col max-lg:pt-12 max-lg:items-center max-lg:gap-8 justify-evenly items-center">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:px-8">
+      <section className="grid items-start gap-6 lg:grid-cols-2 lg:gap-10">
         <ProductImage image={product.imageUrl} name={product?.name} />
-        <div className="flex-1 flex flex-col max-lg:items-center">
+        <div className="flex flex-col gap-6 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-6">
           <ProductInfo product={product} />
           <SizeSelector
             sizes={[
@@ -76,7 +90,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
           />
           <AddToCartButton onAddToCart={onAddToCart} />
         </div>
-      </div>
+      </section>
       <CommentSection productId={product.id} />
     </main>
   );

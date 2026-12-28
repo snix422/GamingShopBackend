@@ -7,6 +7,9 @@ export const selectSizePrice = (
   if (!selectedSize) {
     return undefined;
   }
-  const sizeEntry = product.size.find((s) => s.size === selectedSize.size);
-  return sizeEntry?.price;
+  if (Array.isArray(product.size)) {
+    const sizeEntry = product.size.find((s) => s.size === selectedSize.size);
+    return sizeEntry?.price;
+  }
+  return selectedSize.price ?? product.price;
 };

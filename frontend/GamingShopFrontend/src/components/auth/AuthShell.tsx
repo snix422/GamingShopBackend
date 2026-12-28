@@ -22,32 +22,32 @@ const AuthShell = ({
   children,
 }: AuthShellProps) => {
   return (
-    <section className="flex h-full min-h-[70vh] w-full items-center justify-center bg-gray-50! px-4 py-8 sm:px-6 sm:py-12">
+    <section className="flex h-full min-h-[70vh] w-full items-center justify-center bg-gray-50! px-4 py-10 sm:px-6 sm:py-16">
       <div
         className={`w-full text-left! ${wide ? "max-w-lg" : "max-w-md"}`}
       >
-        <header className="mb-6 flex flex-col items-center gap-4 text-center! sm:mb-8">
+        <header className="mb-8 flex flex-col items-center gap-5 text-center! sm:mb-10 sm:gap-6">
           <div
             className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md"
             aria-hidden="true"
           >
             <Shirt className="h-6 w-6" strokeWidth={2} />
           </div>
-          <div className="space-y-2">
+          <div className="flex flex-col items-center gap-4 px-2 sm:gap-5">
             <h1 className="m-0! text-2xl! font-semibold! tracking-tight! text-gray-900! sm:text-3xl!">
               {title}
             </h1>
-            <p className="text-sm! leading-relaxed text-gray-600! sm:text-base!">
+            <p className="text-sm! leading-7! text-gray-600! sm:text-base!">
               {description}
             </p>
           </div>
         </header>
 
-        <div className="rounded-2xl border border-emerald-100 bg-white! p-4 shadow-md sm:p-6">
+        <div className="rounded-2xl border border-emerald-100 bg-white! p-6 shadow-md sm:p-8">
           {children}
         </div>
 
-        <p className="mt-6 text-center! text-sm! text-gray-600!">
+        <p className="mt-8! text-center! text-sm! leading-6! text-gray-600!">
           {footerText}{" "}
           <Link
             to={footerLinkTo}

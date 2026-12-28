@@ -7,11 +7,11 @@ interface ProductImageProps {
 
 const ProductImage: React.FC<ProductImageProps> = ({ image, name }) => {
   return (
-    <div className="flex-1 flex justify-center items-center">
+    <div className="overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50 shadow-sm">
       <img
         src={image}
         alt={name}
-        className="w-full max-w-sm rounded-lg shadow-lg"
+        className="aspect-[4/5] h-full w-full object-cover"
       />
     </div>
   );

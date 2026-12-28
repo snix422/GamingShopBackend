@@ -26,7 +26,7 @@ const ShopPage = () => {
   );
 
   const leagues = products
-    ? Array.from(new Set(products.map((product) => product.league)))
+    ? Array.from(new Set(products.map((product) => product.leagueName || "")))
     : [];
 
   useEffect(() => {
@@ -46,6 +46,8 @@ const ShopPage = () => {
   const handlePriceChange = (price: string) => {
     dispatch(setPriceFilter(price));
   };
+
+  console.log(products, "products");
   return (
     <main className="flex flex-col items-center gap-2 pt-12">
       <Heading className="text-3xl font-bold underline" level={2}>

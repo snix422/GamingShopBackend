@@ -67,12 +67,15 @@ namespace FootballShopBackend.Persistance.Repositories
                 .ToListAsync();
         }
 
-        public async Task<List<Product>> GetBestsellers()
+        public async Task<List<Product>> GetBestsellers()   
         {
             var query = _dbContext.Products
                 .Include(p => p.Team)
                 .ThenInclude(t => t.League)
+                .Where(p => p.IsRecommended == true)
                 .AsQueryable();
+
+           
 
             return await query
                 .OrderBy(p => p.Name)
