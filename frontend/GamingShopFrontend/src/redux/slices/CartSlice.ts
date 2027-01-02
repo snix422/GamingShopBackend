@@ -30,12 +30,22 @@ const cartSlice = createSlice({
           item.id === action.payload.id && item.size == action.payload.size,
       );
       if (cartItem) {
+        if (cartItem.amount >= cartItem.stock) {
+          toast.error("Brak wystarczającej liczby sztuk w tym rozmiarze.");
+          return;
+        }
+
         state.items = state.items.map((item: CartItemType) =>
           item.id == action.payload.id && item.size == action.payload.size
             ? { ...item, amount: cartItem.amount + 1 }
             : item,
         );
       } else {
+        if ((action.payload.stock ?? 0) <= 0) {
+          toast.error("Ten rozmiar jest chwilowo niedostępny.");
+          return;
+        }
+
         const newItem = { ...action.payload, amount: 1 };
         state.items.push(newItem);
       }

@@ -1,14 +1,21 @@
 import type { ProductType } from "../types/Product";
+import { getProductMaxPrice, getProductMinPrice } from "./getProductPrice";
 
 export const selectPriceRange = (singleProduct: ProductType | []) => {
   if (!Array.isArray(singleProduct)) {
-    const prices = singleProduct.size.map((s) => s.price);
-    if (prices.length === 0) {
+    if (singleProduct.sizes.length === 0) {
       return "Brak dostępnych cen";
     }
-    const priceRange = `${Math.min(...prices)} - ${Math.max(...prices)} zł`;
-    return priceRange;
-  } else {
-    return "Koszulka niedostępna";
+
+    const minPrice = getProductMinPrice(singleProduct);
+    const maxPrice = getProductMaxPrice(singleProduct);
+
+    if (minPrice === maxPrice) {
+      return `${minPrice.toFixed(2)} zł`;
+    }
+
+    return `${minPrice.toFixed(2)} - ${maxPrice.toFixed(2)} zł`;
   }
+
+  return "Koszulka niedostępna";
 };

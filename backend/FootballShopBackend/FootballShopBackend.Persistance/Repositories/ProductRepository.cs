@@ -23,6 +23,7 @@ namespace FootballShopBackend.Persistance.Repositories
             var query = _dbContext.Products
                 .Include(p => p.Team)
                 .ThenInclude(t => t.League)
+                .Include(p => p.Sizes)
                 .AsQueryable();
 
 
@@ -38,7 +39,10 @@ namespace FootballShopBackend.Persistance.Repositories
 
         public async Task<List<Product>> GetProductsByTeam(string teamName)
         {
-            var query = _dbContext.Products.Include(p => p.Team).AsQueryable();
+            var query = _dbContext.Products
+                .Include(p => p.Team)
+                .Include(p => p.Sizes)
+                .AsQueryable();
 
             if(!string.IsNullOrWhiteSpace(teamName))
             {
@@ -55,6 +59,7 @@ namespace FootballShopBackend.Persistance.Repositories
             var query = _dbContext.Products
                 .Include(p => p.Team)
                 .ThenInclude(t => t.League)
+                .Include(p => p.Sizes)
                 .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(leagueName))
@@ -72,6 +77,7 @@ namespace FootballShopBackend.Persistance.Repositories
             var query = _dbContext.Products
                 .Include(p => p.Team)
                 .ThenInclude(t => t.League)
+                .Include(p => p.Sizes)
                 .Where(p => p.IsRecommended == true)
                 .AsQueryable();
 
@@ -87,15 +93,32 @@ namespace FootballShopBackend.Persistance.Repositories
             return await _dbContext.Products
                 .Include(p => p.Team)
                 .ThenInclude(t => t.League)
+                .Include(p => p.Sizes)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
-        public async Task<IReadOnlyList<Product>> GetProductsWithDetailsAsync()
+        public async Task<IReadOnlyList<Product>> GetProductsWithDetailsAsync(string ? sortBy = null, string? leagueName = null)
         {
-            return await _dbContext.Products
+            var query = _dbContext.Products
                 .Include(p => p.Team)
                 .ThenInclude(t => t.League)
-                .ToListAsync();
+                .Include(p => p.Sizes)
+                .AsQueryable();
+
+            if(!string.IsNullOrWhiteSpace(leagueName))
+            {
+                query = query.Where(p => p.Team.League.Name.ToLower().Contains(leagueName.ToLower()));
+            }
+
+            query = sortBy?.ToLower() switch
+            {
+                "price_asc" => query.OrderBy(p => p.Sizes.Min(s => s.Price)),
+                "price_desc" => query.OrderByDescending(p => p.Sizes.Min(s => s.Price)),
+                _ => query.OrderBy(p => p.Name)
+            };
+
+            return await query.ToListAsync();
+
         }
 
 

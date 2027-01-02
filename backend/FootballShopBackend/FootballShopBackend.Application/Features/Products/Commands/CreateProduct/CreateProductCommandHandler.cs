@@ -26,6 +26,14 @@ namespace FootballShopBackend.Application.Features.Products.Commands.CreateProdu
             }
 
             var product = _mapper.Map<Product>(request);
+            product.Sizes = request.Sizes.Select(size => new ProductSize
+            {
+                Id = Guid.NewGuid(),
+                Size = size.Size.ToUpperInvariant(),
+                Price = size.Price,
+                Quantity = size.Quantity
+            }).ToList();
+
             product = await _asyncRepository.AddAsync(product);
             return product.Id;
         }

@@ -17,6 +17,7 @@ import {
 
 import type { ProductType } from "../../types/Product";
 import type { RootState } from "../../redux/store";
+import type { LeagueType } from "../../types/League";
 
 const ProductsContainer = () => {
   const { isLoading, error, products } = useProducts();
@@ -24,8 +25,17 @@ const ProductsContainer = () => {
   const { filteredProducts, selectedCategory, selectedPrice } = useSelector(
     (state: RootState) => state.filterProductsSlice,
   );
-  const leagues = products
-    ? Array.from(new Set(products.map((product) => product.league)))
+  const leagues: LeagueType[] = products
+    ? Array.from(
+        new Set(products.map((product) => product.leagueName || "")),
+      )
+        .filter(Boolean)
+        .map((name) => ({
+          id: name,
+          name,
+          country: "",
+          imageUrl: "",
+        }))
     : [];
 
   useEffect(() => {

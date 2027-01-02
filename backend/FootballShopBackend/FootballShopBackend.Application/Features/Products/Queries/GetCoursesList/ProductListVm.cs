@@ -1,12 +1,12 @@
-﻿namespace FootballShopBackend.Application.Features.Products.Queries.GetCoursesList;
+﻿using FootballShopBackend.Application.DTOs;
+
+namespace FootballShopBackend.Application.Features.Products.Queries.GetCoursesList;
 
 public class ProductListVm
 {
     public Guid Id { get; set; }
 
     public string Name { get; set; } = string.Empty;
-
-    public string Size { get; set; } = string.Empty;
 
     public string ImageUrl { get; set; } = string.Empty;
 
@@ -15,5 +15,5 @@ public class ProductListVm
     public string TeamName { get; set; } = string.Empty;
     public string LeagueName { get; set; } = string.Empty;
 
-    public Double Price { get; set; }
+    public List<ProductSizeVm> Sizes { get; set; } = new();
 }

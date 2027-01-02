@@ -6,6 +6,7 @@ using FootballShopBackend.Application.Features.Products.Queries.GetBestsellers;
 using FootballShopBackend.Application.Features.Products.Queries.GetCoursesList;
 using FootballShopBackend.Application.Features.Products.Queries.GetProductDetail;
 using FootballShopBackend.Application.Features.Products.Queries.GetProductsByLeague;
+using FootballShopBackend.Application.Features.Products.Queries.GetProductsByName;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -54,9 +55,17 @@ namespace FootballShopBackend.Api.Controllers
             return Ok(bestsellers);
         }
 
+        [HttpGet("search")]
+        [AllowAnonymous]
+        public async Task<ActionResult<List<ProductListVm>>> SearchProducts([FromQuery] string name)
+        {
+            var products = await _mediator.Send(new GetProductsByNameQuery(name));
+            return Ok(products);
+        }
+
         [HttpGet("leagues/{leagueName}")]
         [AllowAnonymous]
-        public async Task<ActionResult<List<ProductDTO>>> GetProductsByLeague(string leagueName)
+        public async Task<ActionResult<List<ProductListVm>>> GetProductsByLeague(string leagueName)
         {
             var products = await _mediator.Send(new GetProductsByLeagueQuery(leagueName));
 

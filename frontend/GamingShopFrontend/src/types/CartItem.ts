@@ -1,5 +1,5 @@
 export type CartItemPayload = {
-  id: number;
+  id: string | number;
   name: string;
   league: string;
   isRecommended: boolean;
@@ -8,6 +8,7 @@ export type CartItemPayload = {
   slug: string;
   size: string;
   price: number;
+  stock: number;
 };
 
 export interface CartItemType extends CartItemPayload {

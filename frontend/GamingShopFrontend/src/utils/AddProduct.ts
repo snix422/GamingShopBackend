@@ -10,13 +10,14 @@ export const addProductToCart = (
   const newItemCart = {
     id: product.id,
     name: product.name,
-    league: product.league,
-    isRecommended: product.isRecommended,
-    image: product.image,
+    league: product.leagueName ?? "",
+    isRecommended: false,
+    image: product.imageUrl,
     description: product.description,
-    slug: product.slug,
+    slug: product.id,
     size: selectedSize.size,
     price: selectedSize.price,
+    stock: selectedSize.quantity,
   };
 
   dispatch(addToCart(newItemCart));

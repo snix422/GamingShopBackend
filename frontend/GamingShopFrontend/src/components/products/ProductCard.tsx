@@ -1,6 +1,7 @@
 import Heading from "../Headings/Heading";
 import { Link } from "react-router-dom";
 import type { ProductType } from "../../types/Product";
+import { getProductMinPrice } from "../../utils/getProductPrice";
 import React from "react";
 
 type ProductCardProps = {
@@ -38,7 +39,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ data }) => {
             {data.name}
           </Heading>
           <p className="text-lg font-semibold text-gray-900">
-            {data.price.toFixed(2)} zł
+            od {getProductMinPrice(data).toFixed(2)} zł
           </p>
         </div>
 

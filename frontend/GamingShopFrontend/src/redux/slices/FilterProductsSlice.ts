@@ -37,8 +37,8 @@ const filterProductsSlice = createSlice({
             : true,
         )
         .sort((a, b) => {
-          const priceA = Math.min(...a.size.map((s) => s.price));
-          const priceB = Math.min(...b.size.map((s) => s.price));
+          const priceA = Math.min(...a.sizes.map((s) => s.price));
+          const priceB = Math.min(...b.sizes.map((s) => s.price));
 
           if (state.selectedPrice === "asc") {
             return priceA - priceB;

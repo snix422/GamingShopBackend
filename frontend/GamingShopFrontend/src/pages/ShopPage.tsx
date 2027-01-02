@@ -1,13 +1,6 @@
-import { useDispatch, useSelector } from "react-redux";
 import useProducts from "../hooks/useProducts";
 
-import { useEffect } from "react";
-import {
-  applyFilters,
-  setCategoryFilter,
-  setPriceFilter,
-  setProducts,
-} from "../redux/slices/FilterProductsSlice";
+import { useMemo, useState } from "react";
 import Heading from "../components/Headings/Heading";
 import FilterSelect from "../components/products/FilterSelect";
 import CategorySelect from "../components/products/CategorySelect";
@@ -15,39 +8,32 @@ import PriceSelect from "../components/products/PriceSelect";
 
 import ProductCard from "../components/products/ProductCard";
 import type { ProductType } from "../types/Product";
-import type { RootState } from "../redux/store";
 import ProductsList from "../components/products/ProductsList";
+import useLeagues from "../hooks/useLeagues";
+import { sortProductsByPrice } from "../utils/sortProductsByPrice";
 
 const ShopPage = () => {
-  const { isLoading, error, products } = useProducts();
-  const dispatch = useDispatch();
-  const { filteredProducts, selectedCategory, selectedPrice } = useSelector(
-    (state: RootState) => state.filterProductsSlice,
-  );
+  const [selectedPrice, setSelectedPrice] = useState("");
+  const [selectedLeague, setSelectedLeague] = useState("");
+  const { isLoading, error, products } = useProducts(selectedPrice, selectedLeague);
+  const { leagues } = useLeagues();
 
-  const leagues = products
-    ? Array.from(new Set(products.map((product) => product.leagueName || "")))
-    : [];
+  const visibleProducts = useMemo(() => {
+    const byLeague = selectedLeague
+      ? products.filter((product) => (product.leagueName || "") === selectedLeague)
+      : products;
 
-  useEffect(() => {
-    if (products.length > 0) {
-      dispatch(setProducts(products));
-    }
-  }, [products, dispatch]);
+    return sortProductsByPrice(byLeague, selectedPrice);
+  }, [products, selectedLeague, selectedPrice]);
 
-  useEffect(() => {
-    dispatch(applyFilters());
-  }, [selectedCategory, selectedPrice, dispatch]);
-
-  const handleCategoryChange = (category: string) => {
-    dispatch(setCategoryFilter(category));
+  const handleLeagueChange = (league: string) => {
+    setSelectedLeague(league);
   };
 
   const handlePriceChange = (price: string) => {
-    dispatch(setPriceFilter(price));
+    setSelectedPrice(price);
   };
 
-  console.log(products, "products");
   return (
     <main className="flex flex-col items-center gap-2 pt-12">
       <Heading className="text-3xl font-bold underline" level={2}>
@@ -55,8 +41,8 @@ const ShopPage = () => {
       </Heading>
       <FilterSelect>
         <CategorySelect
-          selectedCategory={selectedCategory}
-          onChangeCategory={handleCategoryChange}
+          selectedCategory={selectedLeague}
+          onChangeCategory={handleLeagueChange}
           leagues={leagues}
         />
         <PriceSelect
@@ -65,7 +51,7 @@ const ShopPage = () => {
         />
       </FilterSelect>
       <ProductsList
-        products={filteredProducts}
+        products={visibleProducts}
         isLoading={isLoading}
         error={error}
         viewFn={(product: ProductType) => (

@@ -1,10 +1,11 @@
 import { MenuItem, Select } from "@mui/material";
 import React from "react";
+import type { LeagueType } from "../../types/League";
 
 type CategorySelectProps = {
   selectedCategory: string;
   onChangeCategory: (category: string) => void;
-  leagues: string[];
+  leagues: LeagueType[];
 };
 
 const CategorySelect: React.FC<CategorySelectProps> = ({
@@ -23,9 +24,9 @@ const CategorySelect: React.FC<CategorySelectProps> = ({
       <MenuItem value="">
         <em>Filtruj według ligi</em>
       </MenuItem>
-      {leagues.map((l: string, index: number) => (
-        <MenuItem key={index} value={l}>
-          {l}
+      {leagues.map((league) => (
+        <MenuItem key={league.id} value={league.name}>
+          {league.name}
         </MenuItem>
       ))}
     </Select>

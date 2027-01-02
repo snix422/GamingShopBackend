@@ -15,6 +15,7 @@ public class FootballShopDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Author> Authors { get; set; }
     public DbSet<League> Leagues { get; set; }
     public DbSet<Product> Products { get; set; }
+    public DbSet<ProductSize> ProductSizes { get; set; }
     public DbSet<Review> Reviews { get; set; }
     public DbSet<Team> Teams { get; set; }
 
@@ -92,20 +93,37 @@ public class FootballShopDbContext : IdentityDbContext<ApplicationUser>
         var prodBayernId = Guid.Parse("33333333-3333-3333-3333-333333333313");
 
         modelBuilder.Entity<Product>().HasData(
-            new Product { Id = prodArsenalId, Name = "Koszulka domowa Arsenal FC 26/27", TeamId = arsenalId, Size = "L", IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Arsenal+Home", Description = "Klasyczna czerwono-biała koszulka Kanonierów z oddychającej tkaniny meczowej.", Price = 359.99 },
-            new Product { Id = prodLiverpoolId, Name = "Koszulka domowa Liverpool FC 26/27", TeamId = liverpoolId, Size = "L", IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Liverpool+Home", Description = "Głęboka czerwień Anfield z subtelnymi detalami na kołnierzyku.", Price = 369.99 },
-            new Product { Id = prodManCityId, Name = "Koszulka domowa Manchester City 26/27", TeamId = manCityId, Size = "M", IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Man+City+Home", Description = "Błękitny trykot Obywateli z lekkiego materiału dryCELL.", Price = 349.99 },
-            new Product { Id = prodManUtdId, Name = "Koszulka domowa Manchester United 26/27", TeamId = manUtdId, Size = "XL", IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Man+Utd+Home", Description = "Czerwona koszulka Czerwonych Diabłów z wyszywanym herbem klubowym.", Price = 359.00 },
-            new Product { Id = prodChelseaId, Name = "Koszulka domowa Chelsea FC 26/27", TeamId = chelseaId, Size = "M", IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Chelsea+Home", Description = "Niebieska koszulka The Blues zaprojektowana z myślą o maksymalnym komforcie.", Price = 349.00 },
+            new Product { Id = prodArsenalId, Name = "Koszulka domowa Arsenal FC 26/27", TeamId = arsenalId, IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Arsenal+Home", Description = "Klasyczna czerwono-biała koszulka Kanonierów z oddychającej tkaniny meczowej." },
+            new Product { Id = prodLiverpoolId, Name = "Koszulka domowa Liverpool FC 26/27", TeamId = liverpoolId, IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Liverpool+Home", Description = "Głęboka czerwień Anfield z subtelnymi detalami na kołnierzyku." },
+            new Product { Id = prodManCityId, Name = "Koszulka domowa Manchester City 26/27", TeamId = manCityId, IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Man+City+Home", Description = "Błękitny trykot Obywateli z lekkiego materiału dryCELL." },
+            new Product { Id = prodManUtdId, Name = "Koszulka domowa Manchester United 26/27", TeamId = manUtdId, IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Man+Utd+Home", Description = "Czerwona koszulka Czerwonych Diabłów z wyszywanym herbem klubowym." },
+            new Product { Id = prodChelseaId, Name = "Koszulka domowa Chelsea FC 26/27", TeamId = chelseaId, IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Chelsea+Home", Description = "Niebieska koszulka The Blues zaprojektowana z myślą o maksymalnym komforcie." },
 
-            new Product { Id = prodBarcaId, Name = "Koszulka domowa FC Barcelona 26/27", TeamId = barcelonaId, Size = "L", IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Barcelona+Home", Description = "Tradycyjne bordowo-granatowe barwy Blaugrany w technologii Dri-FIT.", Price = 379.99 },
-            new Product { Id = prodRealId, Name = "Koszulka domowa Real Madrid 26/27", TeamId = realId, Size = "L", IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Real+Madrid+Home", Description = "Królewska biel Realu Madryt ze złotymi akcentami i technologią AEROREADY.", Price = 389.99 },
-            new Product { Id = prodPsgId, Name = "Koszulka domowa Paris Saint-Germain 26/27", TeamId = psgId, Size = "M", IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=PSG+Home", Description = "Granatowy trykot paryżan z charakterystycznym centralnym pasem.", Price = 369.00 },
-            new Product { Id = prodInterId, Name = "Koszulka domowa Inter Mediolan 26/27", TeamId = interId, Size = "L", IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Inter+Home", Description = "Czarno-niebieskie pasy Nerazzurrich z dwoma gwiazdami nad herbem.", Price = 349.99 },
-            new Product { Id = prodJuveId, Name = "Koszulka domowa Juventus FC 26/27", TeamId = juveId, Size = "L", IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Juventus+Home", Description = "Klasyczne czarno-białe pasy Starej Damy w nowoczesnym kroju.", Price = 359.99 },
-            new Product { Id = prodMilanId, Name = "Koszulka domowa AC Milan 26/27", TeamId = milanId, Size = "M", IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=AC+Milan+Home", Description = "Czerwono-czarne pasy Rossonerich z kołnierzykiem w stylu retro.", Price = 355.00 },
-            new Product { Id = prodBorussiaId, Name = "Koszulka domowa Borussia Dortmund 26/27", TeamId = borussiaId, Size = "L", IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Borussia+Home", Description = "Żółto-czarny trykot BVB stworzony na mecze na Signal Iduna Park.", Price = 339.99 },
-            new Product { Id = prodBayernId, Name = "Koszulka domowa Bayern Monachium 26/27", TeamId = bayernId, Size = "XL", IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Bayern+Home", Description = "Czerwona koszulka Bawarczyków z kultowym hasłem Mia san Mia na karku.", Price = 379.00 }
+            new Product { Id = prodBarcaId, Name = "Koszulka domowa FC Barcelona 26/27", TeamId = barcelonaId, IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Barcelona+Home", Description = "Tradycyjne bordowo-granatowe barwy Blaugrany w technologii Dri-FIT." },
+            new Product { Id = prodRealId, Name = "Koszulka domowa Real Madrid 26/27", TeamId = realId, IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Real+Madrid+Home", Description = "Królewska biel Realu Madryt ze złotymi akcentami i technologią AEROREADY." },
+            new Product { Id = prodPsgId, Name = "Koszulka domowa Paris Saint-Germain 26/27", TeamId = psgId, IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=PSG+Home", Description = "Granatowy trykot paryżan z charakterystycznym centralnym pasem." },
+            new Product { Id = prodInterId, Name = "Koszulka domowa Inter Mediolan 26/27", TeamId = interId, IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Inter+Home", Description = "Czarno-niebieskie pasy Nerazzurrich z dwoma gwiazdami nad herbem." },
+            new Product { Id = prodJuveId, Name = "Koszulka domowa Juventus FC 26/27", TeamId = juveId, IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Juventus+Home", Description = "Klasyczne czarno-białe pasy Starej Damy w nowoczesnym kroju." },
+            new Product { Id = prodMilanId, Name = "Koszulka domowa AC Milan 26/27", TeamId = milanId, IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=AC+Milan+Home", Description = "Czerwono-czarne pasy Rossonerich z kołnierzykiem w stylu retro." },
+            new Product { Id = prodBorussiaId, Name = "Koszulka domowa Borussia Dortmund 26/27", TeamId = borussiaId, IsRecommended = false, ImageUrl = "https://placehold.co/600x750?text=Borussia+Home", Description = "Żółto-czarny trykot BVB stworzony na mecze na Signal Iduna Park." },
+            new Product { Id = prodBayernId, Name = "Koszulka domowa Bayern Monachium 26/27", TeamId = bayernId, IsRecommended = true, ImageUrl = "https://placehold.co/600x750?text=Bayern+Home", Description = "Czerwona koszulka Bawarczyków z kultowym hasłem Mia san Mia na karku." }
+        );
+
+        modelBuilder.Entity<ProductSize>().HasData(
+            CreateProductSizes(301, prodArsenalId, 359.99m)
+                .Concat(CreateProductSizes(302, prodLiverpoolId, 369.99m))
+                .Concat(CreateProductSizes(303, prodManCityId, 349.99m))
+                .Concat(CreateProductSizes(304, prodManUtdId, 359.00m))
+                .Concat(CreateProductSizes(305, prodChelseaId, 349.00m))
+                .Concat(CreateProductSizes(306, prodBarcaId, 379.99m))
+                .Concat(CreateProductSizes(307, prodRealId, 389.99m, xlQuantity: 0))
+                .Concat(CreateProductSizes(308, prodPsgId, 369.00m))
+                .Concat(CreateProductSizes(309, prodInterId, 349.99m))
+                .Concat(CreateProductSizes(310, prodJuveId, 359.99m))
+                .Concat(CreateProductSizes(311, prodMilanId, 355.00m))
+                .Concat(CreateProductSizes(312, prodBorussiaId, 339.99m))
+                .Concat(CreateProductSizes(313, prodBayernId, 379.00m))
+                .ToArray()
         );
 
         // 4. Autorzy opinii (4 autorów)
@@ -152,4 +170,19 @@ public class FootballShopDbContext : IdentityDbContext<ApplicationUser>
 
         return base.SaveChangesAsync(cancellationToken);
     }*/
+
+    private static ProductSize[] CreateProductSizes(
+        int productNumber,
+        Guid productId,
+        decimal basePrice,
+        int xlQuantity = 3)
+    {
+        return
+        [
+            new ProductSize { Id = Guid.Parse($"66666666-6666-6666-6666-{productNumber:D4}00000001"), ProductId = productId, Size = "S", Price = basePrice - 10m, Quantity = 6 },
+            new ProductSize { Id = Guid.Parse($"66666666-6666-6666-6666-{productNumber:D4}00000002"), ProductId = productId, Size = "M", Price = basePrice - 10m, Quantity = 8 },
+            new ProductSize { Id = Guid.Parse($"66666666-6666-6666-6666-{productNumber:D4}00000003"), ProductId = productId, Size = "L", Price = basePrice, Quantity = 5 },
+            new ProductSize { Id = Guid.Parse($"66666666-6666-6666-6666-{productNumber:D4}00000004"), ProductId = productId, Size = "XL", Price = basePrice + 10m, Quantity = xlQuantity }
+        ];
+    }
 }

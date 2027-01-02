@@ -18,7 +18,7 @@ const ProductPage = () => {
   const { isLoading, error, product } = useProduct(id);
   const dispatch = useAppDispatch();
 
-  //const priceRangeProduct = product ? selectPriceRange(product) : null;
+  const priceRangeProduct = product ? selectPriceRange(product) : null;
   const selectedPrice = product
     ? selectSizePrice(product, selectedSize)
     : undefined;
@@ -29,15 +29,23 @@ const ProductPage = () => {
   };
 
   const handleAddToCart = () => {
-    if (selectedSize) {
-      setErrorSize(null);
-      addProductToCart(product, selectedSize, dispatch);
-    } else {
-      setErrorSize("Wybierz rozmiar koszulki");
+    if (!product) {
+      return;
     }
-  };
 
-  console.log("ProductPage render", product);
+    if (!selectedSize) {
+      setErrorSize("Wybierz rozmiar koszulki");
+      return;
+    }
+
+    if (selectedSize.quantity <= 0) {
+      setErrorSize("Ten rozmiar jest chwilowo niedostępny");
+      return;
+    }
+
+    setErrorSize(null);
+    addProductToCart(product, selectedSize, dispatch);
+  };
 
   return (
     <ProductDetails
@@ -46,7 +54,7 @@ const ProductPage = () => {
       errorSize={errorSize}
       onAddToCart={handleAddToCart}
       onSizeSelect={handleSizeSelect}
-      priceRange={"100-200"} // Placeholder value, replace with actual price range if needed
+      priceRange={priceRangeProduct}
       selectedPrice={selectedPrice}
       isLoading={isLoading}
       error={error}

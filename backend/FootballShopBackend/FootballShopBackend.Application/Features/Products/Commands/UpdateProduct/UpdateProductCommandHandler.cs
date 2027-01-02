@@ -1,5 +1,5 @@
-﻿using AutoMapper;
-using FootballShopBackend.Application.Contracts.Persistance;
+﻿using FootballShopBackend.Application.Contracts.Infrastracture;
+using FootballShopBackend.Application.Exceptions;
 using FootballShopBackend.Domain.Entities;
 using MediatR;
 
@@ -7,20 +7,39 @@ namespace FootballShopBackend.Application.Features.Products.Commands.UpdateProdu
 {
     public class UpdateProductCommandHandler : IRequestHandler<UpdateProductCommand>
     {
-        private readonly IMapper _mapper;
-        private readonly IAsyncRepository<Product> _asyncRepository;
+        private readonly IProductRepository _productRepository;
 
-        public UpdateProductCommandHandler(IMapper mapper, IAsyncRepository<Product> asyncRepository)
+        public UpdateProductCommandHandler(IProductRepository productRepository)
         {
-            _mapper = mapper;
-            _asyncRepository = asyncRepository;
+            _productRepository = productRepository;
         }
 
         public async Task Handle(UpdateProductCommand request, CancellationToken cancellationToken)
         {
-            var courseToUpdate = await _asyncRepository.GetByIdAsync(request.ProductId);
-            _mapper.Map(request, courseToUpdate, typeof(UpdateProductCommand), typeof(Product));
-            await _asyncRepository.UpdateAsync(courseToUpdate);
+            var productToUpdate = await _productRepository.GetProductWithDetailsAsync(request.ProductId);
+            if (productToUpdate == null)
+            {
+                throw new NotFoundException($"Product with {request.ProductId} not found");
+            }
+
+            productToUpdate.Name = request.Name;
+            productToUpdate.Description = request.Description;
+            productToUpdate.ImageUrl = request.ImageUrl;
+
+            productToUpdate.Sizes.Clear();
+            foreach (var size in request.Sizes)
+            {
+                productToUpdate.Sizes.Add(new ProductSize
+                {
+                    Id = Guid.NewGuid(),
+                    ProductId = productToUpdate.Id,
+                    Size = size.Size.ToUpperInvariant(),
+                    Price = size.Price,
+                    Quantity = size.Quantity
+                });
+            }
+
+            await _productRepository.UpdateAsync(productToUpdate);
         }
     }
 }

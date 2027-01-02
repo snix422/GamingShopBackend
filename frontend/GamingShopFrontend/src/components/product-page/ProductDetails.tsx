@@ -76,12 +76,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
         <div className="flex flex-col gap-6 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-6">
           <ProductInfo product={product} />
           <SizeSelector
-            sizes={[
-              { size: "S", price: product.price },
-              { size: "M", price: product.price },
-              { size: "L", price: product.price },
-              { size: "XL", price: product.price },
-            ]}
+            sizes={product.sizes}
             selectedSize={selectedSize}
             onSizeSelect={onSizeSelect}
             errorSize={errorSize}

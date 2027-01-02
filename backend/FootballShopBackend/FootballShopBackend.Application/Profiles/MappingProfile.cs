@@ -48,23 +48,30 @@ namespace FootballShopBackend.Application.Profiles
             CreateMap<UpdateReviewCommand, Review>()
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ReviewId));
 
+            CreateMap<ProductSize, ProductSizeVm>();
+
             CreateMap<Product, ProductListVm>()
                 .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name))
-                .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.Team.League.Name));
+                .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.Team.League.Name))
+                .ForMember(dest => dest.Sizes, opt => opt.MapFrom(src => src.Sizes.OrderBy(size => size.Size == "S" ? 0 : size.Size == "M" ? 1 : size.Size == "L" ? 2 : size.Size == "XL" ? 3 : 4)));
 
             CreateMap<Product, BestsellerVm>()
                 .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name))
-                .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.Team.League.Name));
+                .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.Team.League.Name))
+                .ForMember(dest => dest.Sizes, opt => opt.MapFrom(src => src.Sizes.OrderBy(size => size.Size == "S" ? 0 : size.Size == "M" ? 1 : size.Size == "L" ? 2 : size.Size == "XL" ? 3 : 4)));
 
             CreateMap<Product, ProductDetailVm>()
                 .ForMember(dest => dest.TeamName, opt => opt.MapFrom(src => src.Team.Name))
-                .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.Team.League.Name));
+                .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.Team.League.Name))
+                .ForMember(dest => dest.Sizes, opt => opt.MapFrom(src => src.Sizes.OrderBy(size => size.Size == "S" ? 0 : size.Size == "M" ? 1 : size.Size == "L" ? 2 : size.Size == "XL" ? 3 : 4)));
 
             CreateMap<CreateProductCommand, Product>()
-                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => Guid.NewGuid()));
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => Guid.NewGuid()))
+                .ForMember(dest => dest.Sizes, opt => opt.Ignore());
 
             CreateMap<UpdateProductCommand, Product>()
-                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ProductId));
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ProductId))
+                .ForMember(dest => dest.Sizes, opt => opt.Ignore());
 
             CreateMap<League, LeagueVm>();
 
@@ -74,7 +81,8 @@ namespace FootballShopBackend.Application.Profiles
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => Guid.NewGuid()));
 
             CreateMap<UpdateProductCommand, Product>()
-                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ProductId));
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ProductId))
+                .ForMember(dest => dest.Sizes, opt => opt.Ignore());
 
             CreateMap<Team, TeamListVm>()
                 .ForMember(dest => dest.LeagueName, opt => opt.MapFrom(src => src.League.Name));

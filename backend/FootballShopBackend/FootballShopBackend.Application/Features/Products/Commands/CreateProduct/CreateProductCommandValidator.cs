@@ -1,12 +1,6 @@
 ﻿using FluentValidation;
 using FootballShopBackend.Application.Contracts.Persistance;
 using FootballShopBackend.Domain.Entities;
-using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FootballShopBackend.Application.Features.Products.Commands.CreateProduct
 {
@@ -22,9 +16,6 @@ namespace FootballShopBackend.Application.Features.Products.Commands.CreateProdu
                 .NotEmpty().WithMessage("{PropertyName} is required.")
                 .NotNull()
                 .MaximumLength(100).WithMessage("{PropertyName} must not exceed 100 characters.");
-            RuleFor(p => p.Price)
-                .NotEmpty().WithMessage("{PropertyName} is required.")
-                .GreaterThan(0).WithMessage("{PropertyName} must be greater than 0.");
             RuleFor(p => p.Description)
                 .NotEmpty().WithMessage("{PropertyName} is required.")
                 .NotNull()
@@ -36,9 +27,21 @@ namespace FootballShopBackend.Application.Features.Products.Commands.CreateProdu
                     var team = await _asyncRepository.GetByIdAsync(teamId);
                     return team != null;
                 }).WithMessage("Wybrana drużyna nie istnieje w bazie danych.");
-
-
-
+            RuleFor(p => p.Sizes)
+                .NotEmpty().WithMessage("Koszulka musi mieć co najmniej jeden rozmiar.");
+            RuleForEach(p => p.Sizes).ChildRules(size =>
+            {
+                size.RuleFor(s => s.Size)
+                    .NotEmpty().WithMessage("Rozmiar jest wymagany.")
+                    .MaximumLength(10);
+                size.RuleFor(s => s.Price)
+                    .GreaterThan(0).WithMessage("Cena rozmiaru musi być większa od 0.");
+                size.RuleFor(s => s.Quantity)
+                    .GreaterThanOrEqualTo(0).WithMessage("Stan magazynowy nie może być ujemny.");
+            });
+            RuleFor(p => p.Sizes)
+                .Must(sizes => sizes.Select(s => s.Size.ToUpperInvariant()).Distinct().Count() == sizes.Count)
+                .WithMessage("Rozmiary koszulki nie mogą się powtarzać.");
         }
     }
 }

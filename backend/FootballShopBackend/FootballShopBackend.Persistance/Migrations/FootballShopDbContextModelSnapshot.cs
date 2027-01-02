@@ -227,16 +227,8 @@ namespace FootballShopBackend.Persistance.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<Guid?>("ProductId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Size")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
 
                     b.Property<Guid>("TeamId")
                         .HasColumnType("uniqueidentifier");
@@ -257,8 +249,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Arsenal+Home",
                             IsRecommended = true,
                             Name = "Koszulka domowa Arsenal FC 26/27",
-                            Price = 359.99m,
-                            Size = "L",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222201")
                         },
                         new
@@ -268,8 +258,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Liverpool+Home",
                             IsRecommended = true,
                             Name = "Koszulka domowa Liverpool FC 26/27",
-                            Price = 369.99m,
-                            Size = "L",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222202")
                         },
                         new
@@ -279,8 +267,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Man+City+Home",
                             IsRecommended = false,
                             Name = "Koszulka domowa Manchester City 26/27",
-                            Price = 349.99m,
-                            Size = "M",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222203")
                         },
                         new
@@ -290,8 +276,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Man+Utd+Home",
                             IsRecommended = false,
                             Name = "Koszulka domowa Manchester United 26/27",
-                            Price = 359m,
-                            Size = "XL",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222204")
                         },
                         new
@@ -301,8 +285,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Chelsea+Home",
                             IsRecommended = false,
                             Name = "Koszulka domowa Chelsea FC 26/27",
-                            Price = 349m,
-                            Size = "M",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222205")
                         },
                         new
@@ -312,8 +294,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Barcelona+Home",
                             IsRecommended = true,
                             Name = "Koszulka domowa FC Barcelona 26/27",
-                            Price = 379.99m,
-                            Size = "L",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222206")
                         },
                         new
@@ -323,8 +303,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Real+Madrid+Home",
                             IsRecommended = true,
                             Name = "Koszulka domowa Real Madrid 26/27",
-                            Price = 389.99m,
-                            Size = "L",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222207")
                         },
                         new
@@ -334,8 +312,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=PSG+Home",
                             IsRecommended = false,
                             Name = "Koszulka domowa Paris Saint-Germain 26/27",
-                            Price = 369m,
-                            Size = "M",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222208")
                         },
                         new
@@ -345,8 +321,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Inter+Home",
                             IsRecommended = false,
                             Name = "Koszulka domowa Inter Mediolan 26/27",
-                            Price = 349.99m,
-                            Size = "L",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222209")
                         },
                         new
@@ -356,8 +330,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Juventus+Home",
                             IsRecommended = false,
                             Name = "Koszulka domowa Juventus FC 26/27",
-                            Price = 359.99m,
-                            Size = "L",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222210")
                         },
                         new
@@ -367,8 +339,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=AC+Milan+Home",
                             IsRecommended = true,
                             Name = "Koszulka domowa AC Milan 26/27",
-                            Price = 355m,
-                            Size = "M",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222211")
                         },
                         new
@@ -378,8 +348,6 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Borussia+Home",
                             IsRecommended = false,
                             Name = "Koszulka domowa Borussia Dortmund 26/27",
-                            Price = 339.99m,
-                            Size = "L",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222212")
                         },
                         new
@@ -389,9 +357,453 @@ namespace FootballShopBackend.Persistance.Migrations
                             ImageUrl = "https://placehold.co/600x750?text=Bayern+Home",
                             IsRecommended = true,
                             Name = "Koszulka domowa Bayern Monachium 26/27",
-                            Price = 379m,
-                            Size = "XL",
                             TeamId = new Guid("22222222-2222-2222-2222-222222222213")
+                        });
+                });
+
+            modelBuilder.Entity("FootballShopBackend.Domain.Entities.ProductSize", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Size")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId", "Size")
+                        .IsUnique();
+
+                    b.ToTable("ProductSizes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030100000001"),
+                            Price = 349.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333301"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030100000002"),
+                            Price = 349.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333301"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030100000003"),
+                            Price = 359.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333301"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030100000004"),
+                            Price = 369.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333301"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030200000001"),
+                            Price = 359.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333302"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030200000002"),
+                            Price = 359.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333302"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030200000003"),
+                            Price = 369.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333302"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030200000004"),
+                            Price = 379.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333302"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030300000001"),
+                            Price = 339.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333303"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030300000002"),
+                            Price = 339.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333303"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030300000003"),
+                            Price = 349.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333303"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030300000004"),
+                            Price = 359.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333303"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030400000001"),
+                            Price = 349.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333304"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030400000002"),
+                            Price = 349.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333304"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030400000003"),
+                            Price = 359.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333304"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030400000004"),
+                            Price = 369.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333304"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030500000001"),
+                            Price = 339.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333305"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030500000002"),
+                            Price = 339.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333305"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030500000003"),
+                            Price = 349.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333305"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030500000004"),
+                            Price = 359.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333305"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030600000001"),
+                            Price = 369.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333306"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030600000002"),
+                            Price = 369.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333306"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030600000003"),
+                            Price = 379.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333306"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030600000004"),
+                            Price = 389.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333306"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030700000001"),
+                            Price = 379.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333307"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030700000002"),
+                            Price = 379.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333307"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030700000003"),
+                            Price = 389.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333307"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030700000004"),
+                            Price = 399.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333307"),
+                            Quantity = 0,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030800000001"),
+                            Price = 359.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333308"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030800000002"),
+                            Price = 359.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333308"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030800000003"),
+                            Price = 369.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333308"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030800000004"),
+                            Price = 379.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333308"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030900000001"),
+                            Price = 339.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333309"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030900000002"),
+                            Price = 339.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333309"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030900000003"),
+                            Price = 349.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333309"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-030900000004"),
+                            Price = 359.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333309"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031000000001"),
+                            Price = 349.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333310"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031000000002"),
+                            Price = 349.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333310"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031000000003"),
+                            Price = 359.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333310"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031000000004"),
+                            Price = 369.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333310"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031100000001"),
+                            Price = 345.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333311"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031100000002"),
+                            Price = 345.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333311"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031100000003"),
+                            Price = 355.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333311"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031100000004"),
+                            Price = 365.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333311"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031200000001"),
+                            Price = 329.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333312"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031200000002"),
+                            Price = 329.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333312"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031200000003"),
+                            Price = 339.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333312"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031200000004"),
+                            Price = 349.99m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333312"),
+                            Quantity = 3,
+                            Size = "XL"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031300000001"),
+                            Price = 369.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333313"),
+                            Quantity = 6,
+                            Size = "S"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031300000002"),
+                            Price = 369.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333313"),
+                            Quantity = 8,
+                            Size = "M"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031300000003"),
+                            Price = 379.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333313"),
+                            Quantity = 5,
+                            Size = "L"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-031300000004"),
+                            Price = 389.00m,
+                            ProductId = new Guid("33333333-3333-3333-3333-333333333313"),
+                            Quantity = 3,
+                            Size = "XL"
                         });
                 });
 
@@ -758,6 +1170,17 @@ namespace FootballShopBackend.Persistance.Migrations
                     b.Navigation("Team");
                 });
 
+            modelBuilder.Entity("FootballShopBackend.Domain.Entities.ProductSize", b =>
+                {
+                    b.HasOne("FootballShopBackend.Domain.Entities.Product", "Product")
+                        .WithMany("Sizes")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("FootballShopBackend.Domain.Entities.Review", b =>
                 {
                     b.HasOne("FootballShopBackend.Domain.Entities.Author", "Author")
@@ -854,6 +1277,8 @@ namespace FootballShopBackend.Persistance.Migrations
                     b.Navigation("RelatedProducts");
 
                     b.Navigation("Reviews");
+
+                    b.Navigation("Sizes");
                 });
 
             modelBuilder.Entity("FootballShopBackend.Domain.Entities.Team", b =>

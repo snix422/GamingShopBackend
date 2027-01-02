@@ -3,8 +3,10 @@ import type { ProductType } from "../types/Product";
 import { productsArraySchema } from "../components/schemas/productSchema";
 import { api } from "../lib/axiosClient";
 
-export const getAllProducts = async (): Promise<ProductType[]> => {
-  const res: AxiosResponse<ProductType[]> = await api.get("/products");
+export const getAllProducts = async (sortBy?: string): Promise<ProductType[]> => {
+  const res: AxiosResponse<ProductType[]> = await api.get("/products", {
+    params: sortBy ? { sortBy } : undefined,
+  });
   const parsed = productsArraySchema.safeParse(res);
   if (!parsed.success) {
     console.error(JSON.stringify(parsed.error.issues, null, 2));

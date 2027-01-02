@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using FootballShopBackend.Application.DTOs;
 
 namespace FootballShopBackend.Application.Features.Products.Queries.GetProductsByLeague
 {
@@ -12,8 +8,6 @@ namespace FootballShopBackend.Application.Features.Products.Queries.GetProductsB
 
         public string Name { get; set; } = string.Empty;
 
-        public string Size { get; set; } = string.Empty;
-
         public string ImageUrl { get; set; } = string.Empty;
 
         public string Description { get; set; } = string.Empty;
@@ -21,6 +15,6 @@ namespace FootballShopBackend.Application.Features.Products.Queries.GetProductsB
         public string TeamName { get; set; } = string.Empty;
         public string LeagueName { get; set; } = string.Empty;
 
-        public Double Price { get; set; }
+        public List<ProductSizeVm> Sizes { get; set; } = new();
     }
 }
